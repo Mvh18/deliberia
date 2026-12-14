@@ -44,6 +44,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     }
 
     /**
+     * @return HasMany<Concept, $this>
+     */
+    public function concepts(): HasMany
+    {
+        return $this->hasMany(Concept::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

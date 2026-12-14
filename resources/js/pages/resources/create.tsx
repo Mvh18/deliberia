@@ -2,6 +2,7 @@ import { Form, Head } from '@inertiajs/react';
 import { useState } from 'react';
 import ResourceController from '@/actions/App/Http/Controllers/ResourceController';
 import InputError from '@/components/input-error';
+import { ConceptSelector } from '@/components/concept-selector';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,10 +14,15 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { create, index } from '@/routes/resources';
+import type { ConceptOption } from '@/types';
 
 type Tab = 'video' | 'other';
 
-export default function CreateResource() {
+export default function CreateResource({
+    concepts,
+}: {
+    concepts: ConceptOption[];
+}) {
     const [tab, setTab] = useState<Tab>('video');
 
     return (
@@ -53,13 +59,17 @@ export default function CreateResource() {
                     </Button>
                 </div>
 
-                {tab === 'video' ? <VideoForm /> : <ArticleForm />}
+                {tab === 'video' ? (
+                    <VideoForm concepts={concepts} />
+                ) : (
+                    <ArticleForm concepts={concepts} />
+                )}
             </div>
         </>
     );
 }
 
-function VideoForm() {
+function VideoForm({ concepts }: { concepts: ConceptOption[] }) {
     return (
         <Form {...ResourceController.store.form()} className="space-y-6">
             {({ processing, errors }) => (
@@ -81,6 +91,10 @@ function VideoForm() {
                         </p>
                         <InputError message={errors.url} />
                     </div>
+                    <ConceptSelector
+                        concepts={concepts}
+                        error={errors['concept_ids.0']}
+                    />
                     <Button disabled={processing}>Registrar video</Button>
                 </>
             )}
@@ -88,7 +102,7 @@ function VideoForm() {
     );
 }
 
-function ArticleForm() {
+function ArticleForm({ concepts }: { concepts: ConceptOption[] }) {
     return (
         <Form {...ResourceController.store.form()} className="space-y-6">
             {({ processing, errors }) => (
@@ -146,6 +160,10 @@ function ArticleForm() {
                         <InputError message={errors.duration_seconds} />
                     </div>
 
+                    <ConceptSelector
+                        concepts={concepts}
+                        error={errors['concept_ids.0']}
+                    />
                     <Button disabled={processing}>Registrar recurso</Button>
                 </>
             )}

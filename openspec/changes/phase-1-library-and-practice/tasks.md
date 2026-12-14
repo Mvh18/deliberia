@@ -29,12 +29,12 @@
 
 ## 4. Conceptos y prerrequisitos
 
-- [ ] 4.1 Enum `ConceptKind`; migraciones `concepts` (índice único `(user_id, lower(name))`), `concept_prerequisites` (CHECK sin autorreferencia) y `conceptables`; modelo, factory y relaciones `morphedByMany`/`morphToMany`
-- [ ] 4.2 Acción `AddPrerequisite` con CTE recursiva y transacción; `ConceptPolicy`
-- [ ] 4.3 `ConceptController` + `ConceptPrerequisiteController`; asociación de conceptos al crear/editar recursos (regla `exists` acotada por usuario)
-- [ ] 4.4 Páginas: listado filtrable por tipo, alta/edición, detalle con prerrequisitos y recursos/problemas asociados; selector de conceptos reutilizable
-- [ ] 4.5 Tests: nombre duplicado sin mayúsculas, prerrequisito válido, ciclo directo, ciclo indirecto, autorreferencia, asociar concepto ajeno rechazado, acceso ajeno
-- [ ] 4.6 Commit(s) `feat(concepts): ...`
+- [x] 4.1 Enum `ConceptKind`; migraciones `concepts` (índice único `(user_id, lower(name))`), `concept_prerequisites` (CHECK sin autorreferencia) y `conceptables`; modelo, factory y relaciones `morphedByMany`/`morphToMany`
+- [x] 4.2 Acción `AddPrerequisite` con CTE recursiva y transacción; `ConceptPolicy`
+- [x] 4.3 `ConceptController` + `ConceptPrerequisiteController`; asociación de conceptos al crear/editar recursos (regla `exists` acotada por usuario)
+- [x] 4.4 Páginas: listado filtrable por tipo, alta/edición, detalle con prerrequisitos y recursos/problemas asociados; selector de conceptos reutilizable
+- [x] 4.5 Tests: nombre duplicado sin mayúsculas, prerrequisito válido, ciclo directo, ciclo indirecto, autorreferencia, asociar concepto ajeno rechazado, acceso ajeno
+- [x] 4.6 Commit(s) `feat(concepts): ...`
 
 ## 5. Problemas externos e intentos
 
