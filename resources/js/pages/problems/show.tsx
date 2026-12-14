@@ -2,7 +2,9 @@ import { Form, Head, Link, router } from '@inertiajs/react';
 import { ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import AttemptController from '@/actions/App/Http/Controllers/AttemptController';
 import ProblemController from '@/actions/App/Http/Controllers/ProblemController';
+import NoteController from '@/actions/App/Http/Controllers/NoteController';
 import { AttemptFormFields } from '@/components/attempt-form-fields';
+import { NotesPanel } from '@/components/notes-panel';
 import { ProblemBadges } from '@/components/problem-badges';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -12,7 +14,7 @@ import { metadataLabels } from '@/lib/resources';
 import { edit as editAttempt } from '@/routes/attempts';
 import { show as showConcept } from '@/routes/concepts';
 import { edit, index, show } from '@/routes/problems';
-import type { Attempt, ConceptOption, Problem } from '@/types';
+import type { Attempt, ConceptOption, Note, Problem } from '@/types';
 
 type AttemptWithPattern = Attempt & {
     pattern?: { id: number; name: string } | null;
@@ -22,10 +24,12 @@ export default function ShowProblem({
     problem,
     attempts,
     patterns,
+    notes,
 }: {
     problem: Problem;
     attempts: AttemptWithPattern[];
     patterns: ConceptOption[];
+    notes: Note[];
 }) {
     usePollWhile(problem.metadata_status === 'pending', ['problem']);
 
@@ -119,6 +123,12 @@ export default function ShowProblem({
                         )}
                     </Form>
                 </section>
+
+                <NotesPanel
+                    notes={notes}
+                    storeForm={NoteController.storeForProblem.form(problem.id)}
+                    withTimestamps={false}
+                />
 
                 <section aria-labelledby="history" className="space-y-4">
                     <h2 id="history" className="text-base font-medium">

@@ -85,6 +85,7 @@ class ProblemController extends Controller
                 ->orderByDesc('id')
                 ->get(),
             'patterns' => $this->patternOptions($request),
+            'notes' => $problem->notes()->latest('id')->get(),
         ]);
     }
 
