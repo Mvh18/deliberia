@@ -15,13 +15,16 @@ import {
 } from '@/components/ui/select';
 import { kindLabels } from '@/lib/concepts';
 import { edit, index, show } from '@/routes/concepts';
+import { ProblemBadges } from '@/components/problem-badges';
+import { show as showProblem } from '@/routes/problems';
 import { show as showResource } from '@/routes/resources';
-import type { Concept, ConceptOption, Resource } from '@/types';
+import type { Concept, ConceptOption, Problem, Resource } from '@/types';
 
 type ConceptDetail = Concept & {
     prerequisites: ConceptOption[];
     dependents: ConceptOption[];
     resources: Pick<Resource, 'id' | 'title' | 'type' | 'status'>[];
+    problems: Pick<Problem, 'id' | 'title' | 'difficulty' | 'is_paid_only'>[];
 };
 
 export default function ShowConcept({
@@ -200,6 +203,34 @@ export default function ShowConcept({
                                             {resource.title}
                                         </span>
                                         <ResourceBadges resource={resource} />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+
+                <section aria-labelledby="prob-title" className="space-y-3">
+                    <h2 id="prob-title" className="text-base font-medium">
+                        Problemas asociados
+                    </h2>
+                    {concept.problems.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                            Ningún problema asociado todavía. Asócialo al crear
+                            o editar un problema.
+                        </p>
+                    ) : (
+                        <ul className="grid gap-2">
+                            {concept.problems.map((problem) => (
+                                <li key={problem.id}>
+                                    <Link
+                                        href={showProblem(problem.id)}
+                                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sidebar-border/70 px-3 py-2 transition-colors hover:bg-accent dark:border-sidebar-border"
+                                    >
+                                        <span className="truncate">
+                                            {problem.title}
+                                        </span>
+                                        <ProblemBadges problem={problem} />
                                     </Link>
                                 </li>
                             ))}

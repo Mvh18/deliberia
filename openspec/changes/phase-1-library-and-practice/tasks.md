@@ -38,13 +38,13 @@
 
 ## 5. Problemas externos e intentos
 
-- [ ] 5.1 Enums `Platform`, `Difficulty`, `AttemptResult`; migración `problems` con `UNIQUE(user_id, platform, slug)`; modelo, factory; morph map con `problem`
-- [ ] 5.2 Acción `RegisterProblem` (normaliza, dedup → existente, título desde slug, despacha job); job `FetchProblemMetadata` (mismas reglas que el de video; solo título, dificultad y pago)
-- [ ] 5.3 `ProblemController` (index con filtro por dificultad/concepto, alta, detalle, edición con marca de pago, borrado transaccional) y `ProblemPolicy`
-- [ ] 5.4 Migración `attempts` (diario incluido, CHECK 1–4, `pattern_id` nullOnDelete, índice); modelo, factory, `AttemptPolicy`; `AttemptController` anidado shallow con validación del patrón (concepto `pattern` propio)
-- [ ] 5.5 Páginas: listado de problemas, alta, detalle con historial de intentos (más reciente primero) y formulario de intento con diario; código en `<pre><code>` escapado
-- [ ] 5.6 Tests: duplicados por variantes de URL (criterio 2), metadatos fallidos → registro creado y editable (criterio 3), integración desactivada sin red, URL no-problema, solo metadatos mínimos, intento válido, autoevaluación fuera de rango, código con `<script>` escapado, historial ordenado, patrón ajeno rechazado, accesos ajenos
-- [ ] 5.7 Commit(s) `feat(problems): ...` y `feat(attempts): ...`
+- [x] 5.1 Enums `Platform`, `Difficulty`, `AttemptResult`; migración `problems` con `UNIQUE(user_id, platform, slug)`; modelo, factory; morph map con `problem`
+- [x] 5.2 Acción `RegisterProblem` (normaliza, dedup → existente, título desde slug, despacha job); job `FetchProblemMetadata` (mismas reglas que el de video; solo título, dificultad y pago)
+- [x] 5.3 `ProblemController` (index con filtro por dificultad/concepto, alta, detalle, edición con marca de pago, borrado transaccional) y `ProblemPolicy`
+- [x] 5.4 Migración `attempts` (diario incluido, CHECK 1–4, `pattern_id` nullOnDelete, índice); modelo, factory, `AttemptPolicy`; `AttemptController` anidado shallow con validación del patrón (concepto `pattern` propio)
+- [x] 5.5 Páginas: listado de problemas, alta, detalle con historial de intentos (más reciente primero) y formulario de intento con diario; código en `<pre><code>` escapado
+- [x] 5.6 Tests: duplicados por variantes de URL (criterio 2), metadatos fallidos → registro creado y editable (criterio 3), integración desactivada sin red, URL no-problema, solo metadatos mínimos, intento válido, autoevaluación fuera de rango, código con `<script>` escapado, historial ordenado, patrón ajeno rechazado, accesos ajenos
+- [x] 5.7 Commit(s) `feat(problems): ...` y `feat(attempts): ...`
 
 ## 6. Rutas de aprendizaje
 

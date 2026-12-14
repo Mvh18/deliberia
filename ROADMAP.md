@@ -31,7 +31,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 | Fase | Estado | Progreso | Tareas | Criterios de aceptación | Change de OpenSpec | Epic | Uso real |
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
-| 1 — MVP: biblioteca y práctica externa | en curso | `█████░░░░░` 47 % | 26 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
+| 1 — MVP: biblioteca y práctica externa | en curso | `██████░░░░` 60 % | 33 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -72,20 +72,21 @@ El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-
 
 ### Para continuar mañana
 
-**Estado (2026-12-14):** grupos 1 a 4 hechos (26 / 55 tareas), con el epic [#18](https://github.com/Mvh18/deliberia/issues/18) y las sub-issues #9 a #17 creadas. `composer test` pasa con 169 tests.
+**Estado (2026-12-14):** grupos 1 a 5 hechos (33 / 55 tareas), con el epic [#18](https://github.com/Mvh18/deliberia/issues/18) y las sub-issues #9 a #17 creadas. `composer test` pasa con 199 tests.
 
 | PR | Grupo | Rama | Estado |
 |---|---|---|---|
 | [#19](https://github.com/Mvh18/deliberia/pull/19) | 1. Preparación (ADR-0003, config, `TestCase`) | `docs/9-phase-1-preparation` | integrado |
 | [#20](https://github.com/Mvh18/deliberia/pull/20) | 2. URLs e integraciones | `feat/10-url-parsing-and-providers` | integrado |
 | [#36](https://github.com/Mvh18/deliberia/pull/36) | 3. Recursos de aprendizaje | `feat/11-resources` | integrado |
-| — | 4. Conceptos y prerrequisitos | `feat/12-concepts` | implementado, pendiente de PR |
+| [#37](https://github.com/Mvh18/deliberia/pull/37) | 4. Conceptos y prerrequisitos | `feat/12-concepts` | integrado |
+| — | 5. Problemas e intentos | `feat/13-problems-and-attempts` | implementado, pendiente de PR |
 
-1. **Abrir el PR del grupo 4** (sub-issue #12) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
-2. **Grupo 5: problemas e intentos** con `/opsx:apply phase-1-library-and-practice` (sub-issue #13, rama `feat/13-problems-and-attempts`). Al crear `Problem`: registrar el alias `problem` en el morph map de `AppServiceProvider`, añadir `Problem::concepts()` y el selector de conceptos (`ConceptSelector`, trait `ValidatesConceptIds`) a sus formularios, y mostrar los problemas asociados en `concepts/show`.
-3. **Después, un grupo por PR** en el orden de `tasks.md`: rutas (#14) → notas (#15) → panel (#16) → importación y cierre (#17). Las tablas polimórficas (`learning_path_items`, `notes`) deben limpiarse en `DeleteResource` (y en el borrado de problemas).
+1. **Abrir el PR del grupo 5** (sub-issue #13) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
+2. **Grupo 6: rutas de aprendizaje** con `/opsx:apply phase-1-library-and-practice` (sub-issue #14, rama `feat/14-learning-paths`). Al crear `learning_path_items`: registrar su limpieza en `DeleteResource` y `DeleteProblem` (borrado polimórfico sin clave foránea).
+3. **Después, un grupo por PR** en el orden de `tasks.md`: notas (#15) → panel (#16) → importación y cierre (#17). Las tablas polimórficas (`learning_path_items`, `notes`) deben limpiarse en `DeleteResource` (y en el borrado de problemas).
 4. **Opcional:** crear una API key de YouTube Data API v3 en Google Cloud (gratuita) y ponerla en `.env` como `YOUTUBE_API_KEY`; sin ella los videos se registran sin duración. Hay que reiniciar el worker (`docker compose restart worker`) para que la lea.
-5. **Verificar a mano en el navegador** los grupos 3 y 4 (alta de un video real con el worker en marcha y refresco automático de metadatos; crear conceptos, prerrequisitos y asociarlos a recursos); los tests usan fakes y no cubren la interfaz.
+5. **Verificar a mano en el navegador** los grupos 3 a 5 (alta de un video real y de un problema de LeetCode con el worker en marcha y refresco automático de metadatos; conceptos, prerrequisitos y asociaciones; intentos con diario); los tests usan fakes y no cubren la interfaz.
 6. **Antes del grupo 9:** preparar el JSON de NeetCode 150 (formato en `docs/examples/path-import.example.json`, que crea el grupo 9).
 7. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
