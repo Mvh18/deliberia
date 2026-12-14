@@ -19,13 +19,13 @@
 
 ## 3. Recursos de aprendizaje
 
-- [ ] 3.1 Enums `ResourceType`, `ResourceStatus`, `MetadataStatus`; migración `resources` con CHECKs y `UNIQUE(user_id, youtube_video_id)`; modelo, factory y relación `User::resources()`; morph map con `resource`
-- [ ] 3.2 `ResourcePolicy`; acciones `RegisterVideo` (dedup por ID → devuelve existente; despacha job) y `RegisterArticle`; form requests
-- [ ] 3.3 Job `FetchVideoMetadata` (unique, 3 intentos, backoff, `failed()` → `failed`, no sobrescribe campos editados)
-- [ ] 3.4 `ResourceController` (index con filtro por tipo/estado, create, store, show, edit, update, destroy) y rutas; borrado transaccional de notas/items/asociaciones
-- [ ] 3.5 Páginas React: listado, alta (pestañas video / artículo-curso), detalle (miniatura, estado, metadatos), edición; `usePoll` mientras haya metadatos `pending`
-- [ ] 3.6 Tests de feature: alta de video con fake (metadatos completos sin intervención — criterio 1), duplicado por variantes de URL, sin API key (oEmbed, duración vacía), fallo → `failed` editable, dominio no soportado rechazado (criterio 4), artículo sin red, cambio de estado, acceso ajeno 403/404
-- [ ] 3.7 Commit(s) `feat(resources): ...`
+- [x] 3.1 Enums `ResourceType`, `ResourceStatus`, `MetadataStatus`; migración `resources` con CHECKs y `UNIQUE(user_id, youtube_video_id)`; modelo, factory y relación `User::resources()`; morph map con `resource`
+- [x] 3.2 `ResourcePolicy`; acciones `RegisterVideo` (dedup por ID → devuelve existente; despacha job) y `RegisterArticle`; form requests
+- [x] 3.3 Job `FetchVideoMetadata` (unique, 3 intentos, backoff, `failed()` → `failed`, no sobrescribe campos editados)
+- [x] 3.4 `ResourceController` (index con filtro por tipo/estado, create, store, show, edit, update, destroy) y rutas; borrado transaccional de notas/items/asociaciones
+- [x] 3.5 Páginas React: listado, alta (pestañas video / artículo-curso), detalle (miniatura, estado, metadatos), edición; `usePoll` mientras haya metadatos `pending`
+- [x] 3.6 Tests de feature: alta de video con fake (metadatos completos sin intervención — criterio 1), duplicado por variantes de URL, sin API key (oEmbed, duración vacía), fallo → `failed` editable, dominio no soportado rechazado (criterio 4), artículo sin red, cambio de estado, acceso ajeno 403/404
+- [x] 3.7 Commit(s) `feat(resources): ...`
 
 ## 4. Conceptos y prerrequisitos
 
