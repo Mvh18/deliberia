@@ -1,5 +1,6 @@
 import { Form, Head, Link } from '@inertiajs/react';
 import ResourceController from '@/actions/App/Http/Controllers/ResourceController';
+import { ConceptSelector } from '@/components/concept-selector';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,9 +14,15 @@ import {
 } from '@/components/ui/select';
 import { metadataLabels, statusLabels } from '@/lib/resources';
 import { edit, index, show } from '@/routes/resources';
-import type { Resource } from '@/types';
+import type { ConceptOption, Resource } from '@/types';
 
-export default function EditResource({ resource }: { resource: Resource }) {
+export default function EditResource({
+    resource,
+    concepts,
+}: {
+    resource: Resource;
+    concepts: ConceptOption[];
+}) {
     const note = metadataLabels[resource.metadata_status];
 
     return (
@@ -126,6 +133,14 @@ export default function EditResource({ resource }: { resource: Resource }) {
                                 </Select>
                                 <InputError message={errors.status} />
                             </div>
+
+                            <ConceptSelector
+                                concepts={concepts}
+                                selected={(resource.concepts ?? []).map(
+                                    (c) => c.id,
+                                )}
+                                error={errors['concept_ids.0']}
+                            />
 
                             <div className="flex items-center gap-3">
                                 <Button disabled={processing}>Guardar</Button>

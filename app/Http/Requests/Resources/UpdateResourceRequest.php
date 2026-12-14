@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Resources;
 
+use App\Concerns\ValidatesConceptIds;
 use App\Enums\ResourceStatus;
 use App\Enums\ResourceType;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -10,6 +11,21 @@ use Illuminate\Validation\Rule;
 
 class UpdateResourceRequest extends FormRequest
 {
+    use ValidatesConceptIds;
+
+    protected function prepareForValidation(): void
+    {
+        $this->prepareConceptIds();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return $this->conceptIdMessages();
+    }
+
     /**
      * Se autoriza antes de validar: un usuario ajeno recibe 403, no errores de validación.
      */
@@ -35,6 +51,7 @@ class UpdateResourceRequest extends FormRequest
             'duration_seconds' => ['nullable', 'integer', 'min:0', 'max:4000000'],
             'thumbnail_url' => ['nullable', 'string', 'max:2048', 'url:https'],
             'status' => ['required', Rule::enum(ResourceStatus::class)],
+            ...$this->conceptIdRules(),
         ];
 
         // La URL de un video es su identidad (ID de YouTube): no se edita.

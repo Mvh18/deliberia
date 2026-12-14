@@ -1,3 +1,5 @@
+import type { ConceptOption } from './concept';
+
 export type ResourceType = 'video' | 'article' | 'course';
 export type ResourceStatus = 'pending' | 'in_progress' | 'completed';
 export type MetadataStatus =
@@ -17,6 +19,7 @@ export type Resource = {
     thumbnail_url: string | null;
     status: ResourceStatus;
     metadata_status: MetadataStatus;
+    concepts?: ConceptOption[];
     created_at: string;
     updated_at: string;
 };

@@ -9,8 +9,10 @@ use App\Enums\ResourceStatus;
 use App\Enums\ResourceType;
 use App\Http\Requests\Resources\StoreResourceRequest;
 use App\Http\Requests\Resources\UpdateResourceRequest;
+use App\Models\Concept;
 use App\Models\Resource;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -43,9 +45,11 @@ class ResourceController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('resources/create');
+        return Inertia::render('resources/create', [
+            'concepts' => $this->conceptOptions($request),
+        ]);
     }
 
     public function store(StoreResourceRequest $request, RegisterVideo $registerVideo, RegisterArticle $registerArticle): RedirectResponse
@@ -59,16 +63,17 @@ class ResourceController extends Controller
             Inertia::flash('toast', $resource->wasRecentlyCreated
                 ? ['type' => 'success', 'message' => __('Video registrado. Los metadatos se están obteniendo.')]
                 : ['type' => 'info', 'message' => __('Ya tenías este video registrado.')]);
+        } else {
+            /** @var array{type: string, url: string, title: string, author?: string|null, duration_seconds?: int|null} $data */
+            $data = $request->safe()->except('concept_ids');
 
-            return to_route('resources.show', $resource);
+            $resource = $registerArticle->handle($user, [...$data, 'type' => ResourceType::from($data['type'])]);
+
+            Inertia::flash('toast', ['type' => 'success', 'message' => __('Recurso registrado.')]);
         }
 
-        /** @var array{type: string, url: string, title: string, author?: string|null, duration_seconds?: int|null} $data */
-        $data = $request->validated();
-
-        $resource = $registerArticle->handle($user, [...$data, 'type' => ResourceType::from($data['type'])]);
-
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Recurso registrado.')]);
+        // Los conceptos solo se añaden: si el video ya existía, no se le quitan los que tuviera.
+        $resource->concepts()->syncWithoutDetaching($this->conceptIds($request));
 
         return to_route('resources.show', $resource);
     }
@@ -77,21 +82,31 @@ class ResourceController extends Controller
     {
         Gate::authorize('view', $resource);
 
-        return Inertia::render('resources/show', ['resource' => $resource]);
+        return Inertia::render('resources/show', [
+            'resource' => $resource->load('concepts:id,name,kind'),
+        ]);
     }
 
-    public function edit(Resource $resource): Response
+    public function edit(Request $request, Resource $resource): Response
     {
         Gate::authorize('update', $resource);
 
-        return Inertia::render('resources/edit', ['resource' => $resource]);
+        return Inertia::render('resources/edit', [
+            'resource' => $resource->load('concepts:id,name,kind'),
+            'concepts' => $this->conceptOptions($request),
+        ]);
     }
 
     public function update(UpdateResourceRequest $request, Resource $resource): RedirectResponse
     {
         Gate::authorize('update', $resource);
 
-        $resource->update($request->validated());
+        $resource->update($request->safe()->except('concept_ids'));
+
+        // Sin la clave `concept_ids` los conceptos no se tocan; vacía, se quitan todos.
+        if ($request->has('concept_ids')) {
+            $resource->concepts()->sync($this->conceptIds($request));
+        }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Recurso actualizado.')]);
 
@@ -107,5 +122,27 @@ class ResourceController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Recurso eliminado.')]);
 
         return to_route('resources.index');
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function conceptIds(Request $request): array
+    {
+        /** @var list<int|string> $ids */
+        $ids = $request->input('concept_ids', []);
+
+        return array_map(intval(...), $ids);
+    }
+
+    /**
+     * @return Collection<int, Concept>
+     */
+    private function conceptOptions(Request $request): Collection
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        return $user->concepts()->orderBy('name')->get(['id', 'name', 'kind']);
     }
 }

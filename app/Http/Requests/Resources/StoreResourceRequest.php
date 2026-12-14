@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Resources;
 
+use App\Concerns\ValidatesConceptIds;
 use App\Enums\ResourceType;
 use App\Rules\SupportedVideoUrl;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -10,9 +11,16 @@ use Illuminate\Validation\Rule;
 
 class StoreResourceRequest extends FormRequest
 {
+    use ValidatesConceptIds;
+
     public function isVideo(): bool
     {
         return $this->input('type') === ResourceType::Video->value;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->prepareConceptIds();
     }
 
     /**
@@ -22,6 +30,7 @@ class StoreResourceRequest extends FormRequest
     {
         $rules = [
             'type' => ['required', Rule::enum(ResourceType::class)],
+            ...$this->conceptIdRules(),
         ];
 
         if ($this->isVideo()) {
@@ -37,5 +46,13 @@ class StoreResourceRequest extends FormRequest
             'author' => ['nullable', 'string', 'max:255'],
             'duration_seconds' => ['nullable', 'integer', 'min:0', 'max:4000000'],
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return $this->conceptIdMessages();
     }
 }

@@ -2,6 +2,8 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import ResourceController from '@/actions/App/Http/Controllers/ResourceController';
 import { ResourceBadges } from '@/components/resource-badges';
+import { Badge } from '@/components/ui/badge';
+import { show as showConcept } from '@/routes/concepts';
 import { Button } from '@/components/ui/button';
 import {
     Select,
@@ -61,6 +63,22 @@ export default function ShowResource({ resource }: { resource: Resource }) {
                         {resource.title}
                     </h1>
                     <ResourceBadges resource={resource} />
+                    {resource.concepts && resource.concepts.length > 0 && (
+                        <ul
+                            className="flex flex-wrap gap-2"
+                            aria-label="Conceptos"
+                        >
+                            {resource.concepts.map((concept) => (
+                                <li key={concept.id}>
+                                    <Badge asChild variant="secondary">
+                                        <Link href={showConcept(concept.id)}>
+                                            {concept.name}
+                                        </Link>
+                                    </Badge>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                     {note && (
                         <p
                             className="text-sm text-muted-foreground"

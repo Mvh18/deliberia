@@ -15,6 +15,7 @@ class DeleteResource
     public function handle(Resource $resource): void
     {
         DB::transaction(function () use ($resource): void {
+            $resource->concepts()->detach();
             $resource->delete();
         });
     }
