@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import {
     BookOpen,
+    Code2,
     FolderGit2,
     LayoutGrid,
     Library,
@@ -21,6 +22,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as conceptsIndex } from '@/routes/concepts';
+import { index as problemsIndex } from '@/routes/problems';
 import { index as resourcesIndex } from '@/routes/resources';
 import type { NavItem } from '@/types';
 
@@ -39,6 +41,11 @@ const mainNavItems: NavItem[] = [
         title: 'Conceptos',
         href: conceptsIndex(),
         icon: Network,
+    },
+    {
+        title: 'Problemas',
+        href: problemsIndex(),
+        icon: Code2,
     },
 ];
 

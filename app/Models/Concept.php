@@ -74,4 +74,12 @@ class Concept extends Model
     {
         return $this->morphedByMany(Resource::class, 'conceptable');
     }
+
+    /**
+     * @return MorphToMany<Problem, $this>
+     */
+    public function problems(): MorphToMany
+    {
+        return $this->morphedByMany(Problem::class, 'conceptable');
+    }
 }

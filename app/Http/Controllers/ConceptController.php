@@ -24,7 +24,7 @@ class ConceptController extends Controller
 
         $concepts = $user->concepts()
             ->when($kind, fn ($query) => $query->where('kind', $kind))
-            ->withCount(['prerequisites', 'resources'])
+            ->withCount(['prerequisites', 'resources', 'problems'])
             ->orderBy('name')
             ->get();
 
@@ -62,6 +62,7 @@ class ConceptController extends Controller
             'prerequisites:id,name,kind',
             'dependents:id,name,kind',
             'resources:id,title,type,status,thumbnail_url',
+            'problems:id,title,difficulty,is_paid_only',
         ]);
 
         // Candidatos a prerrequisito: cualquier otro concepto propio que aún no lo sea.

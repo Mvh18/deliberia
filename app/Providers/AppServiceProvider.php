@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Problem;
 use App\Models\Resource;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -36,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Relation::enforceMorphMap([
             'resource' => Resource::class,
+            'problem' => Problem::class,
         ]);
     }
 
