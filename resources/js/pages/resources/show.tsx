@@ -1,7 +1,14 @@
 import { Head, Link, router } from '@inertiajs/react';
+import { useRef } from 'react';
 import { ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import ResourceController from '@/actions/App/Http/Controllers/ResourceController';
+import NoteController from '@/actions/App/Http/Controllers/NoteController';
+import { NotesPanel } from '@/components/notes-panel';
 import { ResourceBadges } from '@/components/resource-badges';
+import {
+    YouTubePlayer,
+    type YouTubePlayerHandle,
+} from '@/components/youtube-player';
 import { Badge } from '@/components/ui/badge';
 import { show as showConcept } from '@/routes/concepts';
 import { Button } from '@/components/ui/button';
@@ -15,9 +22,18 @@ import {
 import { usePollWhile } from '@/hooks/use-poll-while';
 import { formatDuration, metadataLabels, statusLabels } from '@/lib/resources';
 import { edit, index, show } from '@/routes/resources';
-import type { Resource, ResourceStatus } from '@/types';
+import type { Note, Resource, ResourceStatus } from '@/types';
 
-export default function ShowResource({ resource }: { resource: Resource }) {
+export default function ShowResource({
+    resource,
+    notes,
+}: {
+    resource: Resource;
+    notes: Note[];
+}) {
+    const player = useRef<YouTubePlayerHandle>(null);
+    const isVideo =
+        resource.type === 'video' && resource.youtube_video_id !== null;
     usePollWhile(resource.metadata_status === 'pending', ['resource']);
 
     const duration = formatDuration(resource.duration_seconds);
@@ -50,12 +66,20 @@ export default function ShowResource({ resource }: { resource: Resource }) {
             <Head title={resource.title} />
 
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
-                {resource.thumbnail_url && (
-                    <img
-                        src={resource.thumbnail_url}
-                        alt=""
-                        className="aspect-video w-full max-w-xl rounded-xl object-cover"
+                {isVideo ? (
+                    <YouTubePlayer
+                        ref={player}
+                        videoId={resource.youtube_video_id as string}
+                        title={resource.title}
                     />
+                ) : (
+                    resource.thumbnail_url && (
+                        <img
+                            src={resource.thumbnail_url}
+                            alt=""
+                            className="aspect-video w-full max-w-xl rounded-xl object-cover"
+                        />
+                    )
                 )}
 
                 <div className="space-y-2">
@@ -142,6 +166,15 @@ export default function ShowResource({ resource }: { resource: Resource }) {
                         <Trash2 /> Eliminar
                     </Button>
                 </div>
+
+                <NotesPanel
+                    notes={notes}
+                    storeForm={NoteController.storeForResource.form(
+                        resource.id,
+                    )}
+                    player={isVideo ? player : undefined}
+                    withTimestamps={isVideo}
+                />
             </div>
         </>
     );

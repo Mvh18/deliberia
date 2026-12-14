@@ -5,6 +5,7 @@ use App\Http\Controllers\ConceptController;
 use App\Http\Controllers\ConceptPrerequisiteController;
 use App\Http\Controllers\LearningPathController;
 use App\Http\Controllers\LearningPathItemController;
+use App\Http\Controllers\NoteController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ResourceController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 
     Route::resource('resources', ResourceController::class);
+    Route::post('resources/{resource}/notes', [NoteController::class, 'storeForResource'])->name('resources.notes.store');
+    Route::post('problems/{problem}/notes', [NoteController::class, 'storeForProblem'])->name('problems.notes.store');
+    Route::put('notes/{note}', [NoteController::class, 'update'])->name('notes.update');
+    Route::delete('notes/{note}', [NoteController::class, 'destroy'])->name('notes.destroy');
 
     Route::resource('problems', ProblemController::class);
     Route::resource('problems.attempts', AttemptController::class)->shallow()->only(['store', 'edit', 'update', 'destroy']);

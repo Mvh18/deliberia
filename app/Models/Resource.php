@@ -75,4 +75,12 @@ class Resource extends Model
     {
         return $this->morphMany(LearningPathItem::class, 'item');
     }
+
+    /**
+     * @return MorphMany<Note, $this>
+     */
+    public function notes(): MorphMany
+    {
+        return $this->morphMany(Note::class, 'notable');
+    }
 }

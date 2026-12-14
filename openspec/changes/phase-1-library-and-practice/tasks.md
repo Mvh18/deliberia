@@ -57,11 +57,11 @@
 
 ## 7. Notas y reproductor
 
-- [ ] 7.1 Migración `notes` (polimórfica, CHECK `timestamp_seconds >= 0`); modelo, factory, `NotePolicy`; `NoteController` (crear/editar/borrar sobre recurso o problema propio; rechaza marca de tiempo si no es video)
-- [ ] 7.2 Componente `YouTubePlayer` (IFrame API oficial cargada una vez, `youtube-nocookie.com`, `seekTo`/`getCurrentTime`) en el detalle de videos
-- [ ] 7.3 Panel de notas en detalle de recurso y problema; en videos, notas con marca `mm:ss` que al pulsarse llaman a `seekTo` + `playVideo`, y botón "usar segundo actual"
-- [ ] 7.4 Tests: CRUD de notas, marca de tiempo rechazada fuera de video, negativa rechazada, nota ajena; test de componente o verificación manual documentada de que la nota salta al segundo correcto (criterio 6)
-- [ ] 7.5 Commit(s) `feat(notes): ...`
+- [x] 7.1 Migración `notes` (polimórfica, CHECK `timestamp_seconds >= 0`); modelo, factory, `NotePolicy`; `NoteController` (crear/editar/borrar sobre recurso o problema propio; rechaza marca de tiempo si no es video)
+- [x] 7.2 Componente `YouTubePlayer` (IFrame API oficial cargada una vez, `youtube-nocookie.com`, `seekTo`/`getCurrentTime`) en el detalle de videos
+- [x] 7.3 Panel de notas en detalle de recurso y problema; en videos, notas con marca `mm:ss` que al pulsarse llaman a `seekTo` + `playVideo`, y botón "usar segundo actual"
+- [x] 7.4 Tests: CRUD de notas, marca de tiempo rechazada fuera de video, negativa rechazada, nota ajena; test de componente o verificación manual documentada de que la nota salta al segundo correcto (criterio 6)
+- [x] 7.5 Commit(s) `feat(notes): ...`
 
 ## 8. Panel inicial y navegación
 

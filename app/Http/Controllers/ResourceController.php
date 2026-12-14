@@ -84,6 +84,10 @@ class ResourceController extends Controller
 
         return Inertia::render('resources/show', [
             'resource' => $resource->load('concepts:id,name,kind'),
+            // En videos, por segundo del video; en el resto, la más reciente primero.
+            'notes' => $resource->type === ResourceType::Video
+                ? $resource->notes()->orderByRaw('timestamp_seconds asc nulls last')->orderBy('id')->get()
+                : $resource->notes()->latest('id')->get(),
         ]);
     }
 
