@@ -52,6 +52,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     }
 
     /**
+     * @return HasMany<LearningPath, $this>
+     */
+    public function learningPaths(): HasMany
+    {
+        return $this->hasMany(LearningPath::class);
+    }
+
+    /**
      * @return HasMany<Concept, $this>
      */
     public function concepts(): HasMany

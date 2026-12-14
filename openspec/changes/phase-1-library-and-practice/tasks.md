@@ -48,12 +48,12 @@
 
 ## 6. Rutas de aprendizaje
 
-- [ ] 6.1 Migraciones `learning_paths` y `learning_path_items` (`UNIQUE(path, item_type, item_id)`); modelos, factories, `LearningPathPolicy`
-- [ ] 6.2 Acciones `AddPathItem` (sin duplicar, elemento propio) y `ReorderPathItems` (lista completa, transacción); consulta de avance con `EXISTS`
-- [ ] 6.3 `LearningPathController` + `LearningPathItemController` (añadir, quitar, reordenar)
-- [ ] 6.4 Instalar `@dnd-kit/sortable`; páginas: listado con % de avance, detalle con elementos mixtos, arrastrar y soltar con botones subir/bajar accesibles, buscador para añadir recursos/problemas
-- [ ] 6.5 Tests: ruta mixta con % correcto (criterio 5), ruta vacía 0 %, elemento repetido, reordenar persiste, quitar no borra el elemento, elemento ajeno rechazado, acceso ajeno
-- [ ] 6.6 Commit(s) `feat(paths): ...`
+- [x] 6.1 Migraciones `learning_paths` y `learning_path_items` (`UNIQUE(path, item_type, item_id)`); modelos, factories, `LearningPathPolicy`
+- [x] 6.2 Acciones `AddPathItem` (sin duplicar, elemento propio) y `ReorderPathItems` (lista completa, transacción); consulta de avance con `EXISTS`
+- [x] 6.3 `LearningPathController` + `LearningPathItemController` (añadir, quitar, reordenar)
+- [x] 6.4 Instalar `@dnd-kit/sortable`; páginas: listado con % de avance, detalle con elementos mixtos, arrastrar y soltar con botones subir/bajar accesibles, buscador para añadir recursos/problemas
+- [x] 6.5 Tests: ruta mixta con % correcto (criterio 5), ruta vacía 0 %, elemento repetido, reordenar persiste, quitar no borra el elemento, elemento ajeno rechazado, acceso ajeno
+- [x] 6.6 Commit(s) `feat(paths): ...`
 
 ## 7. Notas y reproductor
 

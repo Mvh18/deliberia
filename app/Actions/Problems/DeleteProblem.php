@@ -16,6 +16,7 @@ class DeleteProblem
     {
         DB::transaction(function () use ($problem): void {
             $problem->concepts()->detach();
+            $problem->pathItems()->delete();
             $problem->delete();
         });
     }

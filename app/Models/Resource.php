@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 
@@ -63,5 +64,15 @@ class Resource extends Model
     public function concepts(): MorphToMany
     {
         return $this->morphToMany(Concept::class, 'conceptable');
+    }
+
+    /**
+     * Apariciones en rutas de aprendizaje.
+     *
+     * @return MorphMany<LearningPathItem, $this>
+     */
+    public function pathItems(): MorphMany
+    {
+        return $this->morphMany(LearningPathItem::class, 'item');
     }
 }
