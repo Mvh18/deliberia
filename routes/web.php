@@ -3,6 +3,8 @@
 use App\Http\Controllers\AttemptController;
 use App\Http\Controllers\ConceptController;
 use App\Http\Controllers\ConceptPrerequisiteController;
+use App\Http\Controllers\LearningPathController;
+use App\Http\Controllers\LearningPathItemController;
 use App\Http\Controllers\ProblemController;
 use App\Http\Controllers\ResourceController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +19,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::resource('problems', ProblemController::class);
     Route::resource('problems.attempts', AttemptController::class)->shallow()->only(['store', 'edit', 'update', 'destroy']);
+
+    Route::resource('learning-paths', LearningPathController::class);
+    Route::post('learning-paths/{learning_path}/items', [LearningPathItemController::class, 'store'])
+        ->name('learning-paths.items.store');
+    Route::put('learning-paths/{learning_path}/items/order', [LearningPathItemController::class, 'reorder'])
+        ->name('learning-paths.items.reorder');
+    Route::delete('learning-paths/{learning_path}/items/{item}', [LearningPathItemController::class, 'destroy'])
+        ->name('learning-paths.items.destroy');
 
     Route::resource('concepts', ConceptController::class);
     Route::post('concepts/{concept}/prerequisites', [ConceptPrerequisiteController::class, 'store'])

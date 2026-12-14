@@ -6,6 +6,7 @@ import {
     LayoutGrid,
     Library,
     Network,
+    Route,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -22,6 +23,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as conceptsIndex } from '@/routes/concepts';
+import { index as pathsIndex } from '@/routes/learning-paths';
 import { index as problemsIndex } from '@/routes/problems';
 import { index as resourcesIndex } from '@/routes/resources';
 import type { NavItem } from '@/types';
@@ -46,6 +48,11 @@ const mainNavItems: NavItem[] = [
         title: 'Problemas',
         href: problemsIndex(),
         icon: Code2,
+    },
+    {
+        title: 'Rutas',
+        href: pathsIndex(),
+        icon: Route,
     },
 ];
 
