@@ -31,7 +31,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 | Fase | Estado | Progreso | Tareas | Criterios de aceptación | Change de OpenSpec | Epic | Uso real |
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
-| 1 — MVP: biblioteca y práctica externa | en curso | `█████████░` 96 % | 53 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
+| 1 — MVP: biblioteca y práctica externa | en curso (en pausa) | `█████████░` 96 % | 53 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -70,28 +70,43 @@ El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-
 | Avance de rutas | Recurso `completed`; problema con al menos un intento `solved` |
 | NeetCode 150 | Comando `deliberia:path:import` desde un JSON |
 
-### Para continuar mañana
+### Para continuar (pausa)
 
-**Estado (2026-12-14):** grupos 1 a 9 implementados (53 / 55 tareas; faltan 9.5 y 9.6, que necesitan tu comprobación manual), con el epic [#18](https://github.com/Mvh18/deliberia/issues/18) y las sub-issues #9 a #17 creadas. `composer test` pasa con 252 tests.
+**Estado (2026-12-14): el desarrollo de la Fase 1 está en pausa, con todo el código integrado en `main`.** Los 9 grupos están hechos (53 / 55 tareas) y `composer test` pasa con 252 tests. Faltan solo las tareas **9.5** y **9.6**, que dependen de comprobar la aplicación a mano con contenido real. Epic: [#18](https://github.com/Mvh18/deliberia/issues/18) (sigue abierto); sub-issues #9 a #17 cerradas.
 
-| PR | Grupo | Rama | Estado |
-|---|---|---|---|
-| [#19](https://github.com/Mvh18/deliberia/pull/19) | 1. Preparación (ADR-0003, config, `TestCase`) | `docs/9-phase-1-preparation` | integrado |
-| [#20](https://github.com/Mvh18/deliberia/pull/20) | 2. URLs e integraciones | `feat/10-url-parsing-and-providers` | integrado |
-| [#36](https://github.com/Mvh18/deliberia/pull/36) | 3. Recursos de aprendizaje | `feat/11-resources` | integrado |
-| [#37](https://github.com/Mvh18/deliberia/pull/37) | 4. Conceptos y prerrequisitos | `feat/12-concepts` | integrado |
-| [#38](https://github.com/Mvh18/deliberia/pull/38) | 5. Problemas e intentos | `feat/13-problems-and-attempts` | integrado |
-| [#39](https://github.com/Mvh18/deliberia/pull/39) | 6. Rutas de aprendizaje | `feat/14-learning-paths` | integrado |
-| [#40](https://github.com/Mvh18/deliberia/pull/40) | 7. Notas y reproductor | `feat/15-notes` | integrado |
-| [#41](https://github.com/Mvh18/deliberia/pull/41) | 8. Panel inicial y navegación | `feat/16-dashboard` | integrado |
-| — | 9. Importación, validación y cierre | `feat/17-path-import` | implementado, pendiente de PR |
+| PR | Grupo | Estado |
+|---|---|---|
+| [#19](https://github.com/Mvh18/deliberia/pull/19) | 1. Preparación (ADR-0003, config, `TestCase`) | integrado |
+| [#20](https://github.com/Mvh18/deliberia/pull/20) | 2. URLs e integraciones | integrado |
+| [#36](https://github.com/Mvh18/deliberia/pull/36) | 3. Recursos de aprendizaje | integrado |
+| [#37](https://github.com/Mvh18/deliberia/pull/37) | 4. Conceptos y prerrequisitos | integrado |
+| [#38](https://github.com/Mvh18/deliberia/pull/38) | 5. Problemas e intentos | integrado |
+| [#39](https://github.com/Mvh18/deliberia/pull/39) | 6. Rutas de aprendizaje | integrado |
+| [#40](https://github.com/Mvh18/deliberia/pull/40) | 7. Notas y reproductor | integrado |
+| [#41](https://github.com/Mvh18/deliberia/pull/41) | 8. Panel inicial y navegación | integrado |
+| [#42](https://github.com/Mvh18/deliberia/pull/42) | 9. Importación, validación y cierre (9.1–9.4 y 9.7) | integrado; 9.5 y 9.6 pendientes |
 
-1. **Abrir el PR del grupo 9** (sub-issue #17) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
-2. **Tareas 9.5 y 9.6 (las haces tú):** importar tu lista real (`deliberia:path:import`, ver README) y recorrer en el navegador los 7 criterios de aceptación de la Fase 1; al cumplirlos, marcar las casillas de "Criterios de aceptación" de la Fase 1, actualizar la tabla de Estado (criterios `7 / 7`) y archivar el change con `/opsx:archive`. Después, la Fase 1 pasa a `en uso real` (dos semanas con contenido real) antes de empezar la Fase 2.
-3. **Opcional:** crear una API key de YouTube Data API v3 en Google Cloud (gratuita) y ponerla en `.env` como `YOUTUBE_API_KEY`; sin ella los videos se registran sin duración. Hay que reiniciar el worker (`docker compose restart worker`) para que la lea.
-4. **Verificar a mano en el navegador** los grupos 3 a 8 (el panel con datos reales incluido; alta de un video real y de un problema de LeetCode con el worker en marcha y refresco automático de metadatos; conceptos, prerrequisitos y asociaciones; intentos con diario; rutas con arrastrar y soltar y botones subir/bajar; notas de un video: una nota con marca 12:34 debe saltar a ese segundo y reproducir, y "usar segundo actual" debe rellenar la marca — criterio 6, sin test automático porque el reproductor es el iframe oficial de YouTube); los tests usan fakes y no cubren la interfaz.
-5. **Antes del grupo 9:** preparar el JSON de NeetCode 150 (formato en `docs/examples/path-import.example.json`, que crea el grupo 9).
-6. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
+**Al retomar, en este orden:**
+
+1. **Levantar el entorno** desde `main` actualizado: `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). La base de datos de desarrollo puede estar vacía: crea tu usuario con `make user` (o `docker compose exec app php artisan deliberia:user:create`).
+2. **Opcional, antes de probar:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
+3. **Tarea 9.5, validación con contenido real:** preparar tu JSON de NeetCode 150 (formato en [docs/examples/path-import.example.json](docs/examples/path-import.example.json), comando en el README), importarlo con `deliberia:path:import` (dos veces, para comprobar que no duplica) y recorrer en el navegador los 7 criterios de la Fase 1. Los grupos 3 a 8 solo se han probado con tests automáticos: nunca se ha usado la interfaz a mano, así que es probable que aparezcan detalles de interfaz. Comprobaciones concretas:
+   - Pegar una URL de YouTube: aparecen título, duración y miniatura solos (el refresco automático cada 3 s).
+   - Dos URLs distintas del mismo problema de LeetCode: un único problema.
+   - Metadatos fallidos de un problema (por ejemplo con `LEETCODE_METADATA_ENABLED=false`): se crea igualmente y se edita.
+   - URL de un dominio no soportado: mensaje claro.
+   - Ruta mixta con porcentaje de avance, y reordenar arrastrando y con los botones subir/bajar (el arrastrar solo está comprobado por compilación).
+   - Nota con marca `12:34` en un video: el reproductor salta a ese segundo y reproduce; "usar segundo actual" rellena la marca (sin test automático).
+   - Con un segundo usuario: no ve ni modifica nada del primero (cubierto además por `CrossUserAuthorizationTest`).
+4. **Corregir lo que salga** de esa revisión, un PR por tema (rama `fix/<issue>-<slug>`, issue antes).
+5. **Tarea 9.6, cierre:** marcar las casillas de "Criterios de aceptación" de la Fase 1, actualizar la tabla de Estado (tareas 55 / 55, criterios 7 / 7, estado `en uso real`), marcar 9.5 y 9.6 en `tasks.md`, archivar el change con `/opsx:archive` y cerrar el epic #18.
+6. **Uso real:** usar la Fase 1 con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
+7. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
+
+**Notas para quien retome:**
+- La suite completa puede tardar más de 3 minutos en local; `composer test` se corta por el timeout de 300 s de composer en una máquina cargada. Si pasa, ejecutar `docker compose exec -e COMPOSER_PROCESS_TIMEOUT=0 app php artisan test` o subir ese timeout.
+- `npm install` avisó de vulnerabilidades en el árbol de dependencias al añadir `@dnd-kit`; no se han revisado (`npm audit`).
+- No ejecutar `php artisan migrate:fresh` en el contenedor de desarrollo sin querer: borra tus datos (`make fresh` hace lo mismo a propósito). Los tests usan su propia base `deliberia_test`.
 
 Referencia rápida de cómo retomar el trabajo cada día: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
