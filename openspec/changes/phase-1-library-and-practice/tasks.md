@@ -65,10 +65,10 @@
 
 ## 8. Panel inicial y navegación
 
-- [ ] 8.1 `DashboardController` con recursos en progreso, problemas resueltos por dificultad e intentos recientes (consultas acotadas al usuario, sin N+1)
-- [ ] 8.2 Página del panel con estados vacíos y accesos rápidos; sidebar con Panel, Recursos, Conceptos, Problemas, Rutas
-- [ ] 8.3 Tests: resumen con datos, panel vacío, aislamiento respecto a otro usuario
-- [ ] 8.4 Commit `feat(dashboard): ...`
+- [x] 8.1 `DashboardController` con recursos en progreso, problemas resueltos por dificultad e intentos recientes (consultas acotadas al usuario, sin N+1)
+- [x] 8.2 Página del panel con estados vacíos y accesos rápidos; sidebar con Panel, Recursos, Conceptos, Problemas, Rutas
+- [x] 8.3 Tests: resumen con datos, panel vacío, aislamiento respecto a otro usuario
+- [x] 8.4 Commit `feat(dashboard): ...`
 
 ## 9. Importación, validación y cierre
 
