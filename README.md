@@ -46,6 +46,28 @@ Te pedirá nombre, correo y contraseña (oculta). Para scripts, usa
 `--name`, `--email` y `--password-env=NOMBRE_DE_LA_VARIABLE`; la contraseña nunca se pasa
 como argumento.
 
+### Importar una ruta de aprendizaje
+
+Una lista curada (por ejemplo NeetCode 150) se carga desde un archivo JSON, con los videos y
+problemas agrupados por concepto o patrón:
+
+```bash
+docker compose exec app php artisan deliberia:path:import ruta.json --user=tu@correo.com
+```
+
+El formato está en [docs/examples/path-import.example.json](docs/examples/path-import.example.json).
+Cada grupo tiene un `concept` (con `kind`: `concept` o `pattern`) y una lista de `items` con una
+`url` de YouTube (video) o de LeetCode (problema). El comando:
+
+- es **idempotente**: ejecutarlo dos veces no duplica rutas, conceptos, videos ni problemas
+  (la ruta se identifica por su nombre; los conceptos, sin distinguir mayúsculas);
+- añade los elementos a la ruta en el orden del archivo y los asocia al concepto de su grupo;
+- obtiene los metadatos en segundo plano (necesita el `worker` en marcha);
+- **rechaza una URL no válida** (dominio no soportado, no es un video o un problema) y sigue con el
+  resto: al final muestra un resumen de creados, reutilizados y rechazados.
+
+La lista completa no se incluye en el repositorio: la prepara cada usuario.
+
 ### Puertos
 
 Todos se publican solo en `127.0.0.1` y se pueden cambiar en tu `.env`

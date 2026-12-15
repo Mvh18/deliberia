@@ -31,7 +31,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 | Fase | Estado | Progreso | Tareas | Criterios de aceptación | Change de OpenSpec | Epic | Uso real |
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
-| 1 — MVP: biblioteca y práctica externa | en curso | `████████░░` 87 % | 48 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
+| 1 — MVP: biblioteca y práctica externa | en curso | `█████████░` 96 % | 53 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -72,7 +72,7 @@ El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-
 
 ### Para continuar mañana
 
-**Estado (2026-12-14):** grupos 1 a 8 hechos (48 / 55 tareas), con el epic [#18](https://github.com/Mvh18/deliberia/issues/18) y las sub-issues #9 a #17 creadas. `composer test` pasa con 234 tests.
+**Estado (2026-12-14):** grupos 1 a 9 implementados (53 / 55 tareas; faltan 9.5 y 9.6, que necesitan tu comprobación manual), con el epic [#18](https://github.com/Mvh18/deliberia/issues/18) y las sub-issues #9 a #17 creadas. `composer test` pasa con 252 tests.
 
 | PR | Grupo | Rama | Estado |
 |---|---|---|---|
@@ -83,10 +83,11 @@ El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-
 | [#38](https://github.com/Mvh18/deliberia/pull/38) | 5. Problemas e intentos | `feat/13-problems-and-attempts` | integrado |
 | [#39](https://github.com/Mvh18/deliberia/pull/39) | 6. Rutas de aprendizaje | `feat/14-learning-paths` | integrado |
 | [#40](https://github.com/Mvh18/deliberia/pull/40) | 7. Notas y reproductor | `feat/15-notes` | integrado |
-| — | 8. Panel inicial y navegación | `feat/16-dashboard` | implementado, pendiente de PR |
+| [#41](https://github.com/Mvh18/deliberia/pull/41) | 8. Panel inicial y navegación | `feat/16-dashboard` | integrado |
+| — | 9. Importación, validación y cierre | `feat/17-path-import` | implementado, pendiente de PR |
 
-1. **Abrir el PR del grupo 8** (sub-issue #16) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
-2. **Grupo 9: importación, validación y cierre** con `/opsx:apply phase-1-library-and-practice` (sub-issue #17, rama `feat/17-path-import`).
+1. **Abrir el PR del grupo 9** (sub-issue #17) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
+2. **Tareas 9.5 y 9.6 (las haces tú):** importar tu lista real (`deliberia:path:import`, ver README) y recorrer en el navegador los 7 criterios de aceptación de la Fase 1; al cumplirlos, marcar las casillas de "Criterios de aceptación" de la Fase 1, actualizar la tabla de Estado (criterios `7 / 7`) y archivar el change con `/opsx:archive`. Después, la Fase 1 pasa a `en uso real` (dos semanas con contenido real) antes de empezar la Fase 2.
 3. **Opcional:** crear una API key de YouTube Data API v3 en Google Cloud (gratuita) y ponerla en `.env` como `YOUTUBE_API_KEY`; sin ella los videos se registran sin duración. Hay que reiniciar el worker (`docker compose restart worker`) para que la lea.
 4. **Verificar a mano en el navegador** los grupos 3 a 8 (el panel con datos reales incluido; alta de un video real y de un problema de LeetCode con el worker en marcha y refresco automático de metadatos; conceptos, prerrequisitos y asociaciones; intentos con diario; rutas con arrastrar y soltar y botones subir/bajar; notas de un video: una nota con marca 12:34 debe saltar a ese segundo y reproducir, y "usar segundo actual" debe rellenar la marca — criterio 6, sin test automático porque el reproductor es el iframe oficial de YouTube); los tests usan fakes y no cubren la interfaz.
 5. **Antes del grupo 9:** preparar el JSON de NeetCode 150 (formato en `docs/examples/path-import.example.json`, que crea el grupo 9).
@@ -234,6 +235,8 @@ Aplican a todas las fases.
 - [ ] Se puede crear una ruta con videos y problemas mezclados y ver su porcentaje de avance.
 - [ ] Una nota con marca de tiempo lleva el reproductor al segundo correcto.
 - [ ] Un usuario no puede ver ni modificar datos de otro usuario.
+
+> **Cobertura automática (no sustituye la comprobación manual de los 7):** criterios 1–3 con proveedores falsos (`RegisterVideoTest`, `RegisterProblemTest`); 4 con `RegisterProblemTest` y `ImportPathCommandTest`; 5 con `LearningPathTest`; 7 con `CrossUserAuthorizationTest` (todas las rutas de la fase con dos usuarios). El 6 (salto del reproductor al segundo) solo se puede comprobar a mano, porque es el iframe oficial de YouTube.
 
 ### Contenido de validación
 

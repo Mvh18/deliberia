@@ -72,10 +72,10 @@
 
 ## 9. Importación, validación y cierre
 
-- [ ] 9.1 Comando `deliberia:path:import {file} --user=` reutilizando `RegisterVideo`/`RegisterProblem`; idempotente; resumen de creados/reutilizados/rechazados
-- [ ] 9.2 `docs/examples/path-import.example.json` con pocos elementos; documentar el formato y el comando en el README
-- [ ] 9.3 Tests del comando: importación correcta, idempotencia, URL rechazada sin abortar
-- [ ] 9.4 Test transversal de autorización: con dos usuarios, recorrer todas las rutas de la fase y verificar que ninguna expone ni modifica datos ajenos (criterio 7)
+- [x] 9.1 Comando `deliberia:path:import {file} --user=` reutilizando `RegisterVideo`/`RegisterProblem`; idempotente; resumen de creados/reutilizados/rechazados
+- [x] 9.2 `docs/examples/path-import.example.json` con pocos elementos; documentar el formato y el comando en el README
+- [x] 9.3 Tests del comando: importación correcta, idempotencia, URL rechazada sin abortar
+- [x] 9.4 Test transversal de autorización: con dos usuarios, recorrer todas las rutas de la fase y verificar que ninguna expone ni modifica datos ajenos (criterio 7)
 - [ ] 9.5 Validación con contenido real: importar NeetCode 150 y verificar los 7 criterios de aceptación a mano en la app
 - [ ] 9.6 Marcar los criterios de aceptación de la Fase 1 en el ROADMAP, actualizar la tabla de Estado (progreso, tareas, criterios) y la sección "Siguiente paso"
-- [ ] 9.7 Commit(s) `feat(paths): add JSON import command` y `docs(roadmap): ...`
+- [x] 9.7 Commit(s) `feat(paths): add JSON import command` y `docs(roadmap): ...`
