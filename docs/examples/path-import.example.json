@@ -1,0 +1,28 @@
+{
+  "name": "Algoritmos para entrevistas (ejemplo)",
+  "description": "Ruta de ejemplo con unos pocos elementos. La lista completa la prepara cada usuario.",
+  "groups": [
+    {
+      "concept": "Two Pointers",
+      "kind": "pattern",
+      "items": [
+        { "url": "https://leetcode.com/problems/valid-palindrome/" },
+        { "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" }
+      ]
+    },
+    {
+      "concept": "Sliding Window",
+      "kind": "pattern",
+      "items": [
+        { "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" }
+      ]
+    },
+    {
+      "concept": "Binary Search",
+      "kind": "pattern",
+      "items": [
+        { "url": "https://leetcode.com/problems/binary-search/" }
+      ]
+    }
+  ]
+}
