@@ -87,10 +87,10 @@ El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-
 
 1. **Abrir el PR del grupo 8** (sub-issue #16) e integrarlo con **squash** y el CI en verde. Cada rama nueva sale de `main` ya actualizado, para no apilar PRs.
 2. **Grupo 9: importación, validación y cierre** con `/opsx:apply phase-1-library-and-practice` (sub-issue #17, rama `feat/17-path-import`).
-4. **Opcional:** crear una API key de YouTube Data API v3 en Google Cloud (gratuita) y ponerla en `.env` como `YOUTUBE_API_KEY`; sin ella los videos se registran sin duración. Hay que reiniciar el worker (`docker compose restart worker`) para que la lea.
-5. **Verificar a mano en el navegador** los grupos 3 a 8 (el panel con datos reales incluido; alta de un video real y de un problema de LeetCode con el worker en marcha y refresco automático de metadatos; conceptos, prerrequisitos y asociaciones; intentos con diario; rutas con arrastrar y soltar y botones subir/bajar; notas de un video: una nota con marca 12:34 debe saltar a ese segundo y reproducir, y "usar segundo actual" debe rellenar la marca — criterio 6, sin test automático porque el reproductor es el iframe oficial de YouTube); los tests usan fakes y no cubren la interfaz.
-6. **Antes del grupo 9:** preparar el JSON de NeetCode 150 (formato en `docs/examples/path-import.example.json`, que crea el grupo 9).
-7. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
+3. **Opcional:** crear una API key de YouTube Data API v3 en Google Cloud (gratuita) y ponerla en `.env` como `YOUTUBE_API_KEY`; sin ella los videos se registran sin duración. Hay que reiniciar el worker (`docker compose restart worker`) para que la lea.
+4. **Verificar a mano en el navegador** los grupos 3 a 8 (el panel con datos reales incluido; alta de un video real y de un problema de LeetCode con el worker en marcha y refresco automático de metadatos; conceptos, prerrequisitos y asociaciones; intentos con diario; rutas con arrastrar y soltar y botones subir/bajar; notas de un video: una nota con marca 12:34 debe saltar a ese segundo y reproducir, y "usar segundo actual" debe rellenar la marca — criterio 6, sin test automático porque el reproductor es el iframe oficial de YouTube); los tests usan fakes y no cubren la interfaz.
+5. **Antes del grupo 9:** preparar el JSON de NeetCode 150 (formato en `docs/examples/path-import.example.json`, que crea el grupo 9).
+6. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
 Referencia rápida de cómo retomar el trabajo cada día: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
