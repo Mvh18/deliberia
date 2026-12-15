@@ -3,6 +3,7 @@
 use App\Http\Controllers\AttemptController;
 use App\Http\Controllers\ConceptController;
 use App\Http\Controllers\ConceptPrerequisiteController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LearningPathController;
 use App\Http\Controllers\LearningPathItemController;
 use App\Http\Controllers\NoteController;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('resources', ResourceController::class);
     Route::post('resources/{resource}/notes', [NoteController::class, 'storeForResource'])->name('resources.notes.store');
