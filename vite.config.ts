@@ -38,6 +38,11 @@ export default defineConfig({
         origin: process.env.VITE_HOST
             ? `http://localhost:${process.env.VITE_PORT ?? 5173}`
             : undefined,
+        // laravel-vite-plugin limita CORS al valor de `origin` (el puerto de Vite);
+        // la app se sirve en otro puerto, así que se permite cualquier localhost.
+        cors: {
+            origin: /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/,
+        },
         watch: {
             usePolling: process.env.VITE_USE_POLLING === 'true',
             ignored: [
