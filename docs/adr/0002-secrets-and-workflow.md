@@ -1,6 +1,6 @@
 # ADR-0002: Protección de datos sensibles y flujo de trabajo
 
-- **Estado:** aceptado
+- **Estado:** aceptado; modificado parcialmente por [ADR-0004](0004-openspec-local-only.md) (OpenSpec deja de versionarse)
 - **Fecha:** 2026-11-11
 - **Fase / change de OpenSpec:** phase-0-foundations
 

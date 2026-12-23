@@ -51,13 +51,13 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 | Seguridad del repo | `.gitignore` estricto, hooks de pre-commit (gitleaks, claves privadas, Pint, Conventional Commits), commits con correo noreply, auditoría previa a publicar, `SECURITY.md`, secret scanning y push protection |
 | Proceso | GitHub Flow, ADR-0001 (stack) y ADR-0002 (secretos y flujo), [docs/WORKFLOW.md](docs/WORKFLOW.md), plantillas de issue y PR, Dependabot, licencia MIT |
 
-**Cierre de la Fase 0 (2026-11-14):** todos los criterios cumplidos y el change archivado en `openspec/changes/archive/2026-11-14-phase-0-foundations/`, con sus specs sincronizados en `openspec/specs/`. **Excepción:** por decisión del responsable del proyecto se omitió el periodo de dos semanas de uso real; la Fase 0 no tiene funcionalidades de producto que validar con contenido real. La regla sigue vigente para las demás fases.
+**Cierre de la Fase 0 (2026-11-14):** todos los criterios cumplidos y el change `phase-0-foundations` archivado, con sus specs sincronizados. Desde [ADR-0004](docs/adr/0004-openspec-local-only.md), OpenSpec es local y `openspec/` no se versiona; esos artefactos siguen en el historial de Git. **Excepción:** por decisión del responsable del proyecto se omitió el periodo de dos semanas de uso real; la Fase 0 no tiene funcionalidades de producto que validar con contenido real. La regla sigue vigente para las demás fases.
 
 Durante el cierre se encontró y corrigió un fallo real: tras integrar los PRs de Dependabot, main quedó en rojo por un alias de vite desalineado con vite-plus 1.5.0; se reparó en el PR #4, que además alinea el CI y ADR-0001 con PHP 8.5.
 
 ### Fase 1 — diseño (2026-11-14)
 
-El change [`phase-1-library-and-practice`](openspec/changes/phase-1-library-and-practice/) está diseñado y validado: proposal, 8 specs, design y 55 tareas en 9 grupos. Decisiones tomadas en la entrevista de diseño (se documentarán en ADR-0003):
+El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas en el epic [#18](https://github.com/Mvh18/deliberia/issues/18)) está diseñado y validado: proposal, 8 specs, design y 55 tareas en 9 grupos. Decisiones tomadas en la entrevista de diseño (se documentarán en ADR-0003):
 
 | Tema | Decisión |
 |---|---|

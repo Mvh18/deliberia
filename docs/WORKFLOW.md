@@ -1,7 +1,13 @@
 # Flujo de trabajo de Deliberia
 
 Cómo se trabaja en este repositorio y cómo retomar el trabajo después de una pausa.
-Las razones de estas decisiones están en [ADR-0002](adr/0002-secrets-and-workflow.md).
+Las razones de estas decisiones están en [ADR-0002](adr/0002-secrets-and-workflow.md) y
+[ADR-0004](adr/0004-openspec-local-only.md).
+
+> **OpenSpec es local.** La carpeta `openspec/` está en `.gitignore` y no se publica (ADR-0004):
+> los changes, specs y `tasks.md` solo existen en la máquina de quien trabaja. Lo que debe ser
+> público vive en `ROADMAP.md` (estado), `docs/adr/` (decisiones) y las issues de GitHub (alcance
+> y tareas de cada fase). Incluye `openspec/` en tu copia de seguridad personal.
 
 ## Jerarquía: de la fase a la tarea
 
@@ -18,8 +24,9 @@ ROADMAP.md  ── fase ──────────────►  change de
 |---|---|---|
 | Fase (qué y por qué) | `ROADMAP.md` | documento guía; solo cambia por decisión de producto |
 | Estado de cada fase | tabla "Estado" de `ROADMAP.md` | se actualiza al empezar y al cerrar la fase |
-| Epic (spec + diseño + tareas) | `openspec/changes/<change>/` | se crea con `/opsx:propose-deep` |
-| Tarea pequeña | casillas de `tasks.md` y, cuando exista el remoto, sub-issues | se marcan al terminarlas |
+| Epic (spec + diseño + tareas) | `openspec/changes/<change>/` (local, no versionado) | se crea con `/opsx:propose-deep` |
+| Epic público (alcance + tareas) | issue epic y sub-issues en GitHub | se resumen a partir del change |
+| Tarea pequeña | casillas de `tasks.md` (local) y sub-issues | se marcan y se cierran al terminarlas |
 | Decisión técnica | `docs/adr/` | un ADR por decisión relevante |
 
 Reglas del ROADMAP que mandan: se trabaja **fase a fase**, se respeta el alcance de cada fase y
@@ -53,9 +60,10 @@ cada fase se usa **con contenido real durante dos semanas** antes de empezar la 
 2. Crea el change con `/opsx:propose-deep <fase>`: investiga, te entrevista y genera proposal,
    design, specs y tasks.
 3. Añade el change a la tabla de **Estado** (estado "en diseño").
-4. Cuando exista el repositorio remoto: crea la issue **epic** (plantilla `epic`) y una sub-issue por
-   grupo de tareas. `/release-plan` puede ayudar a preparar issues, ramas y PR.
-5. Al terminar: `/opsx:archive`, las specs pasan a `openspec/specs/` y se actualiza la tabla.
+4. Crea la issue **epic** (plantilla `epic`) y una sub-issue por grupo de tareas. Como el change no
+   se publica, resume en ellas el alcance, las tareas y los criterios de aceptación. `/release-plan` puede ayudar a preparar issues, ramas y PR.
+5. Al terminar: `/opsx:archive` (las specs pasan a `openspec/specs/`, en local), se cierra el epic y
+   se actualiza la tabla.
 
 ## Ramas, commits y PR
 
