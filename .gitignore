@@ -79,6 +79,7 @@ desktop.ini
 .claude/projects/
 .codegraph/
 CLAUDE.local.md
+/openspec/
 
 # ── Generados por el kit (Wayfinder / SSR / fuentes) ───────────────
 /bootstrap/ssr

@@ -15,7 +15,7 @@ of the phase from ROADMAP.md.
 ## References
 
 - ROADMAP section: <!-- e.g. "Fase 1 — MVP: biblioteca y práctica externa" -->
-- OpenSpec change: <!-- e.g. `openspec/changes/phase-1-resources/` -->
+- OpenSpec change: <!-- name only, e.g. `phase-1-resources`. OpenSpec is local and not versioned (ADR-0004), so do not link it: summarize its scope, tasks and criteria in this issue. -->
 - Related ADRs:
 
 ## Scope
