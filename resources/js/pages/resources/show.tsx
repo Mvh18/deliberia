@@ -132,7 +132,7 @@ export default function ShowResource({
                             href={resource.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 underline underline-offset-4"
+                            className="inline-flex max-w-full items-center gap-1 underline underline-offset-4"
                         >
                             <span className="truncate">{resource.url}</span>
                             <ExternalLink className="size-3.5 shrink-0" />

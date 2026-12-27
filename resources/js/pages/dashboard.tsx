@@ -108,7 +108,7 @@ export default function Dashboard({
                     </dl>
                 </section>
 
-                <div className="grid gap-8 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                     <section
                         aria-labelledby="progress-title"
                         className="space-y-3"
@@ -125,7 +125,7 @@ export default function Dashboard({
                                 «En progreso» desde su detalle.
                             </p>
                         ) : (
-                            <ul className="grid gap-2">
+                            <ul className="grid grid-cols-1 gap-2">
                                 {in_progress.map((resource) => (
                                     <li key={resource.id}>
                                         <Link
@@ -161,7 +161,7 @@ export default function Dashboard({
                                 problema y guarda el primero.
                             </p>
                         ) : (
-                            <ul className="grid gap-2">
+                            <ul className="grid grid-cols-1 gap-2">
                                 {recent_attempts.map((attempt) => (
                                     <li key={attempt.id}>
                                         <Link

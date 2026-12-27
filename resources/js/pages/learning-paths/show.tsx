@@ -169,7 +169,7 @@ export default function ShowLearningPath({
                                 items={order.map((i) => i.id)}
                                 strategy={verticalListSortingStrategy}
                             >
-                                <ol className="grid gap-2">
+                                <ol className="grid grid-cols-1 gap-2">
                                     {order.map((item, i) => (
                                         <SortableRow
                                             key={item.id}
@@ -228,7 +228,7 @@ function SortableRow({
         <li
             ref={setNodeRef}
             style={{ transform: CSS.Transform.toString(transform), transition }}
-            className={`flex items-center gap-2 rounded-lg border border-sidebar-border/70 bg-background px-2 py-2 dark:border-sidebar-border ${isDragging ? 'z-10 shadow-md' : ''}`}
+            className={`flex flex-wrap items-center gap-2 rounded-lg border border-sidebar-border/70 bg-background px-2 py-2 sm:flex-nowrap dark:border-sidebar-border ${isDragging ? 'z-10 shadow-md' : ''}`}
         >
             <button
                 type="button"
@@ -244,7 +244,7 @@ function SortableRow({
             </span>
             <Link
                 href={href}
-                className="min-w-0 flex-1 truncate underline-offset-4 hover:underline"
+                className="min-w-0 flex-1 basis-[calc(100%-5rem)] truncate underline-offset-4 hover:underline sm:basis-0"
             >
                 {item.title}
             </Link>
@@ -338,7 +338,7 @@ function AddItems({
                 </p>
             )}
 
-            <ul className="grid gap-2">
+            <ul className="grid grid-cols-1 gap-2">
                 {matches.map((match) => (
                     <li key={`${match.type}-${match.id}`}>
                         <Form
