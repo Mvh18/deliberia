@@ -24,7 +24,7 @@ Este documento describe **qué** se va a construir y **por qué**. No define **c
 Fuente de verdad del avance. Actualizar al empezar y al cerrar cada fase, y al marcar criterios de aceptación.
 Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa con contenido real durante dos semanas) → `terminada`.
 
-*Última actualización: 2026-12-14.*
+*Última actualización: 2026-12-27.*
 
 ### Progreso por fase
 
@@ -74,6 +74,20 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 
 **Estado (2026-12-14): el desarrollo de la Fase 1 está en pausa, con todo el código integrado en `main`.** Los 9 grupos están hechos (53 / 55 tareas) y `composer test` pasa con 252 tests. Faltan solo las tareas **9.5** y **9.6**, que dependen de comprobar la aplicación a mano con contenido real. Epic: [#18](https://github.com/Mvh18/deliberia/issues/18) (sigue abierto); sub-issues #9 a #17 cerradas.
 
+**Sesión del 2026-12-23 (preparación de la 9.5, sin cambios de producto):**
+- Integrado [#47](https://github.com/Mvh18/deliberia/pull/47) (issue #46): Vite acepta orígenes `localhost` en CORS. Sin él, la interfaz se quedaba en blanco en `localhost:8100`.
+- Integrado [#51](https://github.com/Mvh18/deliberia/pull/51) (issue #50): OpenSpec pasa a ser local y `openspec/` deja de versionarse ([ADR-0004](docs/adr/0004-openspec-local-only.md)). **Cuidado:** hacer checkout de una rama o commit anterior a `7b198d2` (por ejemplo `docs/readme-english-rewrite` o `fix/46-vite-cors-localhost`) puede borrar los archivos locales de `openspec/`; haz copia antes.
+- Entorno comprobado en `main`: los cinco servicios sanos, migraciones al día y la base de desarrollo con **1 usuario y sin contenido** (lista para importar). `YOUTUBE_API_KEY` sigue sin configurar.
+- Diseñada (sin implementar) la ampliación **"conceptos como temas de estudio"** (change local `concept-depth-in-paths`, 0 / 32 tareas): nivel de dominio y objetivo por concepto, conceptos como elementos de ruta y notas sobre conceptos. Por decisión de producto **se implementa después de cerrar la Fase 1**, para no alterar lo que se valida en la 9.5.
+
+**Sesión del 2026-12-27 (validación de la 9.5 en Chrome, con usuarios y datos temporales ya borrados):**
+- Comprobados en el navegador los criterios 1, 2, 3, 4, 5 y 7, además de reordenar arrastrando y con botones. Sin `YOUTUBE_API_KEY` no se obtiene la duración del video.
+- Criterio 6 **pendiente de comprobar a mano**: el reproductor salta al segundo de la nota, pero en el Chrome automatizado YouTube no llegó a cargar el video, así que no se vio la reproducción.
+- Corregido en la rama `fix/55-phase-1-ui-validation` (issue #55): en móvil se recortaban las listas de recursos y problemas, el enlace del recurso y las filas de las rutas (los botones de subir, bajar y quitar quedaban fuera de la pantalla); el menú tenía textos en inglés y enlaces al starter kit.
+- Corregido en la misma rama: borrar la cuenta dejaba las notas del usuario en la base de datos (acción `DeleteUser`, con test).
+- Lista real de NeetCode 150 preparada en `storage/app/private/neetcode-150.json` (local, no versionada) e importada en la base de desarrollo: 150 problemas y 150 videos; la segunda importación no duplicó nada.
+- Detectado y sin corregir: el login y los ajustes siguen en inglés, y no hay traducciones de Laravel (`lang/es`).
+
 | PR | Grupo | Estado |
 |---|---|---|
 | [#19](https://github.com/Mvh18/deliberia/pull/19) | 1. Preparación (ADR-0003, config, `TestCase`) | integrado |
@@ -88,9 +102,9 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 
 **Al retomar, en este orden:**
 
-1. **Levantar el entorno** desde `main` actualizado: `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). La base de datos de desarrollo puede estar vacía: crea tu usuario con `make user` (o `docker compose exec app php artisan deliberia:user:create`).
+1. **Levantar el entorno** desde `main` actualizado (`git pull`): `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). Tu usuario ya existe en la base de desarrollo; si la vaciaras, créalo con `make user`. Abre http://localhost:8100.
 2. **Opcional, antes de probar:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
-3. **Tarea 9.5, validación con contenido real:** preparar tu JSON de NeetCode 150 (formato en [docs/examples/path-import.example.json](docs/examples/path-import.example.json), comando en el README), importarlo con `deliberia:path:import` (dos veces, para comprobar que no duplica) y recorrer en el navegador los 7 criterios de la Fase 1. Los grupos 3 a 8 solo se han probado con tests automáticos: nunca se ha usado la interfaz a mano, así que es probable que aparezcan detalles de interfaz. Comprobaciones concretas:
+3. **Tarea 9.5, validación con contenido real** (siguiente paso pendiente): preparar tu JSON de NeetCode 150 (formato en [docs/examples/path-import.example.json](docs/examples/path-import.example.json), comando en el README), importarlo con `deliberia:path:import` (dos veces, para comprobar que no duplica) y recorrer en el navegador los 7 criterios de la Fase 1. Los grupos 3 a 8 solo se han probado con tests automáticos: nunca se ha usado la interfaz a mano, así que es probable que aparezcan detalles de interfaz. Comprobaciones concretas:
    - Pegar una URL de YouTube: aparecen título, duración y miniatura solos (el refresco automático cada 3 s).
    - Dos URLs distintas del mismo problema de LeetCode: un único problema.
    - Metadatos fallidos de un problema (por ejemplo con `LEETCODE_METADATA_ENABLED=false`): se crea igualmente y se edita.
@@ -100,12 +114,14 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
    - Con un segundo usuario: no ve ni modifica nada del primero (cubierto además por `CrossUserAuthorizationTest`).
 4. **Corregir lo que salga** de esa revisión, un PR por tema (rama `fix/<issue>-<slug>`, issue antes).
 5. **Tarea 9.6, cierre:** marcar las casillas de "Criterios de aceptación" de la Fase 1, actualizar la tabla de Estado (tareas 55 / 55, criterios 7 / 7, estado `en uso real`), marcar 9.5 y 9.6 en `tasks.md`, archivar el change con `/opsx:archive` y cerrar el epic #18.
-6. **Uso real:** usar la Fase 1 con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
-7. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
+6. **Ampliación "conceptos como temas de estudio"** (tras el paso 5): crear su issue, crear la rama `feat/<issue>-concept-depth-in-paths` desde `main` y ejecutar `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. El primer grupo comprueba que la Fase 1 está archivada y crea ADR-0005. Su design incluye las decisiones tomadas: nivel entero 1–4, completado con `level >= target_level`, la acción `DeleteConcept` y `down()` protegido.
+7. **Uso real:** usar la Fase 1 (con la ampliación, si ya está integrada) con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
+8. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
 **Notas para quien retome:**
 - La suite completa puede tardar más de 3 minutos en local; `composer test` se corta por el timeout de 300 s de composer en una máquina cargada. Si pasa, ejecutar `docker compose exec -e COMPOSER_PROCESS_TIMEOUT=0 app php artisan test` o subir ese timeout.
 - `npm install` avisó de vulnerabilidades en el árbol de dependencias al añadir `@dnd-kit`; no se han revisado (`npm audit`).
+- Ramas locales antiguas: `fix/46-vite-cors-localhost` ya está integrada (squash en #47) y se puede borrar; el estado de `docs/readme-english-rewrite` está por revisar.
 - No ejecutar `php artisan migrate:fresh` en el contenedor de desarrollo sin querer: borra tus datos (`make fresh` hace lo mismo a propósito). Los tests usan su propia base `deliberia_test`.
 
 Referencia rápida de cómo retomar el trabajo cada día: [docs/WORKFLOW.md](docs/WORKFLOW.md).
