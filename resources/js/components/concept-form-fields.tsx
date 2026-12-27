@@ -8,15 +8,23 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { kindLabels } from '@/lib/concepts';
+import { kindLabels, levelLabels, NOT_STARTED_LABEL } from '@/lib/concepts';
 import type { Concept } from '@/types';
+
+/** El Select no admite un valor vacío: el servidor lo convierte en nulo. */
+const NONE = 'none';
 
 export function ConceptFormFields({
     concept,
     errors,
 }: {
     concept?: Concept;
-    errors: Partial<Record<'kind' | 'name' | 'description', string>>;
+    errors: Partial<
+        Record<
+            'kind' | 'name' | 'description' | 'level' | 'target_level',
+            string
+        >
+    >;
 }) {
     return (
         <>
@@ -48,6 +56,51 @@ export function ConceptFormFields({
                     placeholder="Two pointers, Índices compuestos…"
                 />
                 <InputError message={errors.name} />
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid gap-2">
+                    <Label htmlFor="level">Nivel actual</Label>
+                    <Select
+                        name="level"
+                        defaultValue={String(concept?.level ?? NONE)}
+                    >
+                        <SelectTrigger id="level" className="w-48">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value={NONE}>
+                                {NOT_STARTED_LABEL}
+                            </SelectItem>
+                            {Object.entries(levelLabels).map(([key, text]) => (
+                                <SelectItem key={key} value={key}>
+                                    {text}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <InputError message={errors.level} />
+                </div>
+
+                <div className="grid gap-2">
+                    <Label htmlFor="target_level">Objetivo</Label>
+                    <Select
+                        name="target_level"
+                        defaultValue={String(concept?.target_level ?? 3)}
+                    >
+                        <SelectTrigger id="target_level" className="w-48">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {Object.entries(levelLabels).map(([key, text]) => (
+                                <SelectItem key={key} value={key}>
+                                    {text}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <InputError message={errors.target_level} />
+                </div>
             </div>
 
             <div className="grid gap-2">

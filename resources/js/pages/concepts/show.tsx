@@ -13,7 +13,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { kindLabels } from '@/lib/concepts';
+import { kindLabels, levelLabel } from '@/lib/concepts';
 import { edit, index, show } from '@/routes/concepts';
 import { ProblemBadges } from '@/components/problem-badges';
 import { show as showProblem } from '@/routes/problems';
@@ -64,6 +64,16 @@ export default function ShowConcept({
                             {kindLabels[concept.kind]}
                         </Badge>
                     </div>
+                    <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                        <div className="flex gap-2">
+                            <dt className="text-muted-foreground">Nivel</dt>
+                            <dd>{levelLabel(concept.level)}</dd>
+                        </div>
+                        <div className="flex gap-2">
+                            <dt className="text-muted-foreground">Objetivo</dt>
+                            <dd>{levelLabel(concept.target_level)}</dd>
+                        </div>
+                    </dl>
                     {concept.description && (
                         <p className="text-sm whitespace-pre-line text-muted-foreground">
                             {concept.description}
