@@ -31,7 +31,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 | Fase | Estado | Progreso | Tareas | Criterios de aceptación | Change de OpenSpec | Epic | Uso real |
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
-| 1 — MVP: biblioteca y práctica externa | en curso (en pausa) | `█████████░` 96 % | 53 / 55 | 0 / 7 | `phase-1-library-and-practice` | [#18](https://github.com/Mvh18/deliberia/issues/18) | — |
+| 1 — MVP: biblioteca y práctica externa | en uso real | `██████████` 100 % | 55 / 55 | 7 / 7 | `phase-1-library-and-practice` (archivado) | [#18](https://github.com/Mvh18/deliberia/issues/18) | desde 2026-12-27 (hasta 2027-01-10) |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -70,9 +70,9 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 | Avance de rutas | Recurso `completed`; problema con al menos un intento `solved` |
 | NeetCode 150 | Comando `deliberia:path:import` desde un JSON |
 
-### Para continuar (pausa)
+### Para continuar
 
-**Estado (2026-12-14): el desarrollo de la Fase 1 está en pausa, con todo el código integrado en `main`.** Los 9 grupos están hechos (53 / 55 tareas) y `composer test` pasa con 252 tests. Faltan solo las tareas **9.5** y **9.6**, que dependen de comprobar la aplicación a mano con contenido real. Epic: [#18](https://github.com/Mvh18/deliberia/issues/18) (sigue abierto); sub-issues #9 a #17 cerradas.
+**Estado (2026-12-27): la Fase 1 está implementada y validada, y pasa a `en uso real`.** Las 55 tareas están hechas, los 7 criterios se comprobaron en la aplicación y el change está archivado, con sus specs sincronizados (en local, ver ADR-0004). Epic [#18](https://github.com/Mvh18/deliberia/issues/18) y sub-issues #9 a #17 cerrados. Pasará a `terminada` tras dos semanas de uso con contenido real.
 
 **Sesión del 2026-12-23 (preparación de la 9.5, sin cambios de producto):**
 - Integrado [#47](https://github.com/Mvh18/deliberia/pull/47) (issue #46): Vite acepta orígenes `localhost` en CORS. Sin él, la interfaz se quedaba en blanco en `localhost:8100`.
@@ -82,7 +82,7 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 
 **Sesión del 2026-12-27 (validación de la 9.5 en Chrome, con usuarios y datos temporales ya borrados):**
 - Comprobados en el navegador los criterios 1, 2, 3, 4, 5 y 7, además de reordenar arrastrando y con botones. Sin `YOUTUBE_API_KEY` no se obtiene la duración del video.
-- Criterio 6 **pendiente de comprobar a mano**: el reproductor salta al segundo de la nota, pero en el Chrome automatizado YouTube no llegó a cargar el video, así que no se vio la reproducción.
+- Criterio 6 comprobado a mano por el responsable del proyecto: al pulsar la nota, el video salta a ese segundo y reproduce.
 - Corregido en la rama `fix/55-phase-1-ui-validation` (issue #55): en móvil se recortaban las listas de recursos y problemas, el enlace del recurso y las filas de las rutas (los botones de subir, bajar y quitar quedaban fuera de la pantalla); el menú tenía textos en inglés y enlaces al starter kit.
 - Corregido en la misma rama: borrar la cuenta dejaba las notas del usuario en la base de datos (acción `DeleteUser`, con test).
 - Lista real de NeetCode 150 preparada en `storage/app/private/neetcode-150.json` (local, no versionada) e importada en la base de desarrollo: 150 problemas y 150 videos; la segunda importación no duplicó nada.
@@ -98,25 +98,16 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 | [#39](https://github.com/Mvh18/deliberia/pull/39) | 6. Rutas de aprendizaje | integrado |
 | [#40](https://github.com/Mvh18/deliberia/pull/40) | 7. Notas y reproductor | integrado |
 | [#41](https://github.com/Mvh18/deliberia/pull/41) | 8. Panel inicial y navegación | integrado |
-| [#42](https://github.com/Mvh18/deliberia/pull/42) | 9. Importación, validación y cierre (9.1–9.4 y 9.7) | integrado; 9.5 y 9.6 pendientes |
+| [#42](https://github.com/Mvh18/deliberia/pull/42) | 9. Importación, validación y cierre (9.1–9.4 y 9.7) | integrado |
+| [#56](https://github.com/Mvh18/deliberia/pull/56) | 9.5 y 9.6: validación, correcciones y cierre | ver PR |
 
 **Al retomar, en este orden:**
 
 1. **Levantar el entorno** desde `main` actualizado (`git pull`): `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). Tu usuario ya existe en la base de desarrollo; si la vaciaras, créalo con `make user`. Abre http://localhost:8100.
-2. **Opcional, antes de probar:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
-3. **Tarea 9.5, validación con contenido real** (siguiente paso pendiente): preparar tu JSON de NeetCode 150 (formato en [docs/examples/path-import.example.json](docs/examples/path-import.example.json), comando en el README), importarlo con `deliberia:path:import` (dos veces, para comprobar que no duplica) y recorrer en el navegador los 7 criterios de la Fase 1. Los grupos 3 a 8 solo se han probado con tests automáticos: nunca se ha usado la interfaz a mano, así que es probable que aparezcan detalles de interfaz. Comprobaciones concretas:
-   - Pegar una URL de YouTube: aparecen título, duración y miniatura solos (el refresco automático cada 3 s).
-   - Dos URLs distintas del mismo problema de LeetCode: un único problema.
-   - Metadatos fallidos de un problema (por ejemplo con `LEETCODE_METADATA_ENABLED=false`): se crea igualmente y se edita.
-   - URL de un dominio no soportado: mensaje claro.
-   - Ruta mixta con porcentaje de avance, y reordenar arrastrando y con los botones subir/bajar (el arrastrar solo está comprobado por compilación).
-   - Nota con marca `12:34` en un video: el reproductor salta a ese segundo y reproduce; "usar segundo actual" rellena la marca (sin test automático).
-   - Con un segundo usuario: no ve ni modifica nada del primero (cubierto además por `CrossUserAuthorizationTest`).
-4. **Corregir lo que salga** de esa revisión, un PR por tema (rama `fix/<issue>-<slug>`, issue antes).
-5. **Tarea 9.6, cierre:** marcar las casillas de "Criterios de aceptación" de la Fase 1, actualizar la tabla de Estado (tareas 55 / 55, criterios 7 / 7, estado `en uso real`), marcar 9.5 y 9.6 en `tasks.md`, archivar el change con `/opsx:archive` y cerrar el epic #18.
-6. **Ampliación "conceptos como temas de estudio"** (tras el paso 5): crear su issue, crear la rama `feat/<issue>-concept-depth-in-paths` desde `main` y ejecutar `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. El primer grupo comprueba que la Fase 1 está archivada y crea ADR-0005. Su design incluye las decisiones tomadas: nivel entero 1–4, completado con `level >= target_level`, la acción `DeleteConcept` y `down()` protegido.
-7. **Uso real:** usar la Fase 1 (con la ampliación, si ya está integrada) con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
-8. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
+2. **Opcional:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
+3. **Ampliación "conceptos como temas de estudio"** (siguiente paso): crear su issue, crear la rama `feat/<issue>-concept-depth-in-paths` desde `main` y ejecutar `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. El primer grupo comprueba que la Fase 1 está archivada y crea ADR-0005. Su design incluye las decisiones tomadas: nivel entero 1–4, completado con `level >= target_level`, la acción `DeleteConcept` y `down()` protegido.
+4. **Uso real:** usar la Fase 1 (con la ampliación, si ya está integrada) con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
+5. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
 **Notas para quien retome:**
 - La suite completa puede tardar más de 3 minutos en local; `composer test` se corta por el timeout de 300 s de composer en una máquina cargada. Si pasa, ejecutar `docker compose exec -e COMPOSER_PROCESS_TIMEOUT=0 app php artisan test` o subir ese timeout.
@@ -259,15 +250,15 @@ Aplican a todas las fases.
 
 ### Criterios de aceptación
 
-- [ ] Pegar una URL de YouTube crea el recurso con sus metadatos sin intervención manual.
-- [ ] Registrar dos URLs distintas del mismo problema de LeetCode no crea un duplicado.
-- [ ] Si la obtención de metadatos de un problema falla, el registro se crea igualmente y se puede editar.
-- [ ] Una URL de un dominio no soportado se rechaza con un mensaje claro.
-- [ ] Se puede crear una ruta con videos y problemas mezclados y ver su porcentaje de avance.
-- [ ] Una nota con marca de tiempo lleva el reproductor al segundo correcto.
-- [ ] Un usuario no puede ver ni modificar datos de otro usuario.
+- [x] Pegar una URL de YouTube crea el recurso con sus metadatos sin intervención manual. *(la duración requiere `YOUTUBE_API_KEY`)*
+- [x] Registrar dos URLs distintas del mismo problema de LeetCode no crea un duplicado.
+- [x] Si la obtención de metadatos de un problema falla, el registro se crea igualmente y se puede editar.
+- [x] Una URL de un dominio no soportado se rechaza con un mensaje claro.
+- [x] Se puede crear una ruta con videos y problemas mezclados y ver su porcentaje de avance.
+- [x] Una nota con marca de tiempo lleva el reproductor al segundo correcto.
+- [x] Un usuario no puede ver ni modificar datos de otro usuario.
 
-> **Cobertura automática (no sustituye la comprobación manual de los 7):** criterios 1–3 con proveedores falsos (`RegisterVideoTest`, `RegisterProblemTest`); 4 con `RegisterProblemTest` y `ImportPathCommandTest`; 5 con `LearningPathTest`; 7 con `CrossUserAuthorizationTest` (todas las rutas de la fase con dos usuarios). El 6 (salto del reproductor al segundo) solo se puede comprobar a mano, porque es el iframe oficial de YouTube.
+> **Cobertura automática (los 7 se comprobaron además en la aplicación el 2026-12-27):** criterios 1–3 con proveedores falsos (`RegisterVideoTest`, `RegisterProblemTest`); 4 con `RegisterProblemTest` y `ImportPathCommandTest`; 5 con `LearningPathTest`; 7 con `CrossUserAuthorizationTest` (todas las rutas de la fase con dos usuarios). El 6 (salto del reproductor al segundo) solo se puede comprobar a mano, porque es el iframe oficial de YouTube.
 
 ### Contenido de validación
 
