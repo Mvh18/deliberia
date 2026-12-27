@@ -106,7 +106,7 @@ export default function ProblemsIndex({
                         LeetCode.
                     </p>
                 ) : (
-                    <ul className="grid gap-3">
+                    <ul className="grid grid-cols-1 gap-3">
                         {problems.data.map((problem) => {
                             const note =
                                 metadataLabels[problem.metadata_status];

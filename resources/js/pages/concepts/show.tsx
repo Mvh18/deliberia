@@ -91,7 +91,7 @@ export default function ShowConcept({
                             No requiere otros conceptos.
                         </p>
                     ) : (
-                        <ul className="grid gap-2">
+                        <ul className="grid grid-cols-1 gap-2">
                             {concept.prerequisites.map((prerequisite) => (
                                 <li
                                     key={prerequisite.id}
@@ -192,7 +192,7 @@ export default function ShowConcept({
                             editar un recurso.
                         </p>
                     ) : (
-                        <ul className="grid gap-2">
+                        <ul className="grid grid-cols-1 gap-2">
                             {concept.resources.map((resource) => (
                                 <li key={resource.id}>
                                     <Link
@@ -220,7 +220,7 @@ export default function ShowConcept({
                             o editar un problema.
                         </p>
                     ) : (
-                        <ul className="grid gap-2">
+                        <ul className="grid grid-cols-1 gap-2">
                             {concept.problems.map((problem) => (
                                 <li key={problem.id}>
                                     <Link
