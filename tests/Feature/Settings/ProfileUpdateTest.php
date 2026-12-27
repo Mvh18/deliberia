@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Settings;
 
+use App\Models\Note;
+use App\Models\Problem;
+use App\Models\Resource;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -120,6 +123,26 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertGuest();
         $this->assertNull($user->fresh());
+    }
+
+    public function test_deleting_the_account_deletes_its_notes_and_keeps_those_of_others(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+
+        foreach ([$user, $other] as $owner) {
+            Resource::factory()->for($owner)->create()->notes()->create(['body' => 'Nota']);
+            Problem::factory()->for($owner)->create()->notes()->create(['body' => 'Nota']);
+        }
+
+        $this->actingAs($user)
+            ->delete(route('profile.destroy'), ['password' => 'password'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertNull($user->fresh());
+        $this->assertSame(2, Note::count());
+        $this->assertSame(1, $other->resources()->firstOrFail()->notes()->count());
+        $this->assertSame(1, $other->problems()->firstOrFail()->notes()->count());
     }
 
     public function test_correct_password_must_be_provided_to_delete_account()
