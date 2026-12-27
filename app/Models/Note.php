@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
 /**
- * Nota de texto sobre un recurso o un problema. En videos puede llevar un segundo concreto.
+ * Nota de texto sobre un recurso, un problema o un concepto. En videos puede llevar un segundo concreto.
  *
  * @property int $id
  * @property string $notable_type

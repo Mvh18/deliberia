@@ -22,6 +22,9 @@ class DeleteUser
                 ->orWhere(fn ($query) => $query
                     ->where('notable_type', 'problem')
                     ->whereIn('notable_id', $user->problems()->select('id')))
+                ->orWhere(fn ($query) => $query
+                    ->where('notable_type', 'concept')
+                    ->whereIn('notable_id', $user->concepts()->select('id')))
                 ->delete();
 
             $user->delete();

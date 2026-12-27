@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Concepts\DeleteConcept;
 use App\Enums\ConceptKind;
 use App\Http\Requests\Concepts\StoreConceptRequest;
 use App\Http\Requests\Concepts\UpdateConceptRequest;
@@ -94,12 +95,11 @@ class ConceptController extends Controller
         return to_route('concepts.show', $concept);
     }
 
-    public function destroy(Concept $concept): RedirectResponse
+    public function destroy(Concept $concept, DeleteConcept $deleteConcept): RedirectResponse
     {
         Gate::authorize('delete', $concept);
 
-        // Las claves foráneas con cascada limpian sus prerrequisitos y asociaciones.
-        $concept->delete();
+        $deleteConcept->handle($concept);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Concepto eliminado.')]);
 

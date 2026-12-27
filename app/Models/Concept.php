@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 
@@ -94,5 +95,23 @@ class Concept extends Model
     public function problems(): MorphToMany
     {
         return $this->morphedByMany(Problem::class, 'conceptable');
+    }
+
+    /**
+     * Apariciones en rutas de aprendizaje.
+     *
+     * @return MorphMany<LearningPathItem, $this>
+     */
+    public function pathItems(): MorphMany
+    {
+        return $this->morphMany(LearningPathItem::class, 'item');
+    }
+
+    /**
+     * @return MorphMany<Note, $this>
+     */
+    public function notes(): MorphMany
+    {
+        return $this->morphMany(Note::class, 'notable');
     }
 }
