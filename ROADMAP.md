@@ -32,6 +32,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
 | 1 — MVP: biblioteca y práctica externa | en uso real | `██████████` 100 % | 55 / 55 | 7 / 7 | `phase-1-library-and-practice` (archivado) | [#18](https://github.com/Mvh18/deliberia/issues/18) | desde 2026-12-27 (hasta 2027-01-10) |
+| 1 (ampliación) — Conceptos como temas de estudio | en curso | `█░░░░░░░░░` 9 % | 3 / 32 | — | `concept-depth-in-paths` | [#57](https://github.com/Mvh18/deliberia/issues/57) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -99,13 +100,13 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 | [#40](https://github.com/Mvh18/deliberia/pull/40) | 7. Notas y reproductor | integrado |
 | [#41](https://github.com/Mvh18/deliberia/pull/41) | 8. Panel inicial y navegación | integrado |
 | [#42](https://github.com/Mvh18/deliberia/pull/42) | 9. Importación, validación y cierre (9.1–9.4 y 9.7) | integrado |
-| [#56](https://github.com/Mvh18/deliberia/pull/56) | 9.5 y 9.6: validación, correcciones y cierre | ver PR |
+| [#56](https://github.com/Mvh18/deliberia/pull/56) | 9.5 y 9.6: validación, correcciones y cierre | integrado |
 
 **Al retomar, en este orden:**
 
 1. **Levantar el entorno** desde `main` actualizado (`git pull`): `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). Tu usuario ya existe en la base de desarrollo; si la vaciaras, créalo con `make user`. Abre http://localhost:8100.
 2. **Opcional:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
-3. **Ampliación "conceptos como temas de estudio"** (siguiente paso): crear su issue, crear la rama `feat/<issue>-concept-depth-in-paths` desde `main` y ejecutar `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. El primer grupo comprueba que la Fase 1 está archivada y crea ADR-0005. Su design incluye las decisiones tomadas: nivel entero 1–4, completado con `level >= target_level`, la acción `DeleteConcept` y `down()` protegido.
+3. **Ampliación "conceptos como temas de estudio"** (en curso, issue [#57](https://github.com/Mvh18/deliberia/issues/57), rama `feat/57-concept-depth-in-paths`): continuar con `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. Las decisiones están en [ADR-0005](docs/adr/0005-concepts-as-study-topics.md).
 4. **Uso real:** usar la Fase 1 (con la ampliación, si ya está integrada) con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
 5. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
@@ -259,6 +260,14 @@ Aplican a todas las fases.
 - [x] Un usuario no puede ver ni modificar datos de otro usuario.
 
 > **Cobertura automática (los 7 se comprobaron además en la aplicación el 2026-12-27):** criterios 1–3 con proveedores falsos (`RegisterVideoTest`, `RegisterProblemTest`); 4 con `RegisterProblemTest` y `ImportPathCommandTest`; 5 con `LearningPathTest`; 7 con `CrossUserAuthorizationTest` (todas las rutas de la fase con dos usuarios). El 6 (salto del reproductor al segundo) solo se puede comprobar a mano, porque es el iframe oficial de YouTube.
+
+### Ampliación: conceptos como temas de estudio
+
+Decisión de producto posterior al alcance original, en un change propio (`concept-depth-in-paths`) que no altera los criterios de arriba:
+
+- Cada concepto tiene un nivel de dominio autoevaluado (Conozco, Comprendo, Aplico, Defiendo) y un nivel objetivo.
+- Un concepto puede ser un elemento de una ruta y cuenta como completado al alcanzar su objetivo.
+- Se pueden escribir notas sobre conceptos.
 
 ### Contenido de validación
 
