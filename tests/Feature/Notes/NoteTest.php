@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Notes;
 
+use App\Models\Concept;
 use App\Models\Note;
 use App\Models\Problem;
 use App\Models\Resource;
@@ -141,6 +142,52 @@ class NoteTest extends TestCase
         $this->actingAs($this->user)->put(route('notes.update', $note), ['body' => 'x', 'timestamp_seconds' => 5])->assertSessionHasErrors('timestamp_seconds');
 
         $this->assertSame('Después', $note->refresh()->body);
+    }
+
+    public function test_concept_notes_are_shown_newest_first_and_return_to_the_concept(): void
+    {
+        $concept = Concept::factory()->for($this->user)->create();
+        $this->actingAs($this->user);
+
+        foreach (['Primera', 'Segunda'] as $body) {
+            $this->post(route('concepts.notes.store', $concept), ['body' => $body])->assertRedirect(route('concepts.show', $concept));
+        }
+
+        $this->get(route('concepts.show', $concept))->assertInertia(fn (Assert $page) => $page
+            ->has('notes', 2)->where('notes.0.body', 'Segunda')->where('notes.1.body', 'Primera'));
+
+        $note = $concept->notes()->where('body', 'Primera')->sole();
+
+        $this->put(route('notes.update', $note), ['body' => 'Editada'])->assertRedirect(route('concepts.show', $concept));
+        $this->assertSame('Editada', $note->refresh()->body);
+
+        $this->delete(route('notes.destroy', $note))->assertRedirect(route('concepts.show', $concept));
+        $this->assertModelMissing($note);
+        $this->assertModelExists($concept);
+    }
+
+    public function test_a_timestamp_is_rejected_on_a_concept_note(): void
+    {
+        $concept = Concept::factory()->for($this->user)->create();
+        $note = $concept->notes()->create(['body' => 'Antes']);
+        $error = ['timestamp_seconds' => 'Solo las notas de un video admiten marca de tiempo.'];
+
+        $this->actingAs($this->user)->post(route('concepts.notes.store', $concept), ['body' => 'x', 'timestamp_seconds' => 30])->assertSessionHasErrors($error);
+        $this->actingAs($this->user)->put(route('notes.update', $note), ['body' => 'x', 'timestamp_seconds' => 30])->assertSessionHasErrors($error);
+
+        $this->assertSame(['Antes'], Note::pluck('body')->all());
+    }
+
+    public function test_other_users_cannot_create_edit_or_delete_concept_notes(): void
+    {
+        $concept = Concept::factory()->create();
+        $note = $concept->notes()->create(['body' => 'Privada']);
+
+        $this->actingAs($this->user)->post(route('concepts.notes.store', $concept), ['body' => 'x'])->assertForbidden();
+        $this->actingAs($this->user)->put(route('notes.update', $note), ['body' => 'Hackeada'])->assertForbidden();
+        $this->actingAs($this->user)->delete(route('notes.destroy', $note))->assertForbidden();
+
+        $this->assertSame(['Privada'], Note::pluck('body')->all());
     }
 
     public function test_other_users_cannot_create_edit_or_delete_notes(): void

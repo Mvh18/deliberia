@@ -20,6 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('resources', ResourceController::class);
     Route::post('resources/{resource}/notes', [NoteController::class, 'storeForResource'])->name('resources.notes.store');
     Route::post('problems/{problem}/notes', [NoteController::class, 'storeForProblem'])->name('problems.notes.store');
+    Route::post('concepts/{concept}/notes', [NoteController::class, 'storeForConcept'])->name('concepts.notes.store');
     Route::put('notes/{note}', [NoteController::class, 'update'])->name('notes.update');
     Route::delete('notes/{note}', [NoteController::class, 'destroy'])->name('notes.destroy');
 

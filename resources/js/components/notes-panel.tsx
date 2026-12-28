@@ -13,7 +13,7 @@ import type { Note } from '@/types';
 
 type Props = {
     notes: Note[];
-    /** Formulario de alta: `NoteController.storeForResource.form(id)` o `…storeForProblem…`. */
+    /** Formulario de alta: `NoteController.storeForResource.form(id)`, `…storeForProblem…` o `…storeForConcept…`. */
     storeForm: { action: string; method: 'post' };
     /** Solo en videos hay marca de tiempo; el reproductor permite saltar y capturar el segundo. */
     player?: RefObject<YouTubePlayerHandle | null>;

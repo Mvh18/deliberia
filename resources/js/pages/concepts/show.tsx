@@ -2,7 +2,9 @@ import { Form, Head, Link, router } from '@inertiajs/react';
 import { Pencil, Trash2, X } from 'lucide-react';
 import ConceptController from '@/actions/App/Http/Controllers/ConceptController';
 import ConceptPrerequisiteController from '@/actions/App/Http/Controllers/ConceptPrerequisiteController';
+import NoteController from '@/actions/App/Http/Controllers/NoteController';
 import InputError from '@/components/input-error';
+import { NotesPanel } from '@/components/notes-panel';
 import { ResourceBadges } from '@/components/resource-badges';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,7 +20,7 @@ import { edit, index, show } from '@/routes/concepts';
 import { ProblemBadges } from '@/components/problem-badges';
 import { show as showProblem } from '@/routes/problems';
 import { show as showResource } from '@/routes/resources';
-import type { Concept, ConceptOption, Problem, Resource } from '@/types';
+import type { Concept, ConceptOption, Note, Problem, Resource } from '@/types';
 
 type ConceptDetail = Concept & {
     prerequisites: ConceptOption[];
@@ -30,9 +32,11 @@ type ConceptDetail = Concept & {
 export default function ShowConcept({
     concept,
     available,
+    notes,
 }: {
     concept: ConceptDetail;
     available: ConceptOption[];
+    notes: Note[];
 }) {
     function destroy() {
         if (window.confirm(`¿Eliminar «${concept.name}»?`)) {
@@ -247,6 +251,12 @@ export default function ShowConcept({
                         </ul>
                     )}
                 </section>
+
+                <NotesPanel
+                    notes={notes}
+                    storeForm={NoteController.storeForConcept.form(concept.id)}
+                    withTimestamps={false}
+                />
             </div>
         </>
     );

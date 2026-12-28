@@ -76,6 +76,7 @@ class ConceptController extends Controller
         return Inertia::render('concepts/show', [
             'concept' => $concept,
             'available' => $available,
+            'notes' => $concept->notes()->latest('id')->get(),
         ]);
     }
 
