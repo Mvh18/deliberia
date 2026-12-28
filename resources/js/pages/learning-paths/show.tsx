@@ -33,18 +33,47 @@ import { ProgressBar } from '@/components/progress-bar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { kindLabels, levelLabel } from '@/lib/concepts';
 import { difficultyLabels } from '@/lib/problems';
 import { typeLabels } from '@/lib/resources';
+import { show as showConcept } from '@/routes/concepts';
 import { edit, index, show } from '@/routes/learning-paths';
 import { show as showProblem } from '@/routes/problems';
 import { show as showResource } from '@/routes/resources';
 import type {
+    ConceptKind,
     Difficulty,
     LearningPath,
     PathCandidates,
     PathItem,
     ResourceType,
 } from '@/types';
+
+/** Enlace y etiquetas de un elemento según su tipo. */
+function describeItem(item: PathItem) {
+    switch (item.type) {
+        case 'problem':
+            return {
+                href: showProblem(item.item_id),
+                typeLabel: 'Problema',
+                detail: difficultyLabels[item.subtype as Difficulty],
+            };
+        case 'resource':
+            return {
+                href: showResource(item.item_id),
+                typeLabel: 'Recurso',
+                detail: typeLabels[item.subtype as ResourceType],
+            };
+        case 'concept':
+            return {
+                href: showConcept(item.item_id),
+                typeLabel: kindLabels[item.subtype as ConceptKind],
+                detail: item.target_level
+                    ? `${levelLabel(item.level ?? null)} → ${levelLabel(item.target_level)}`
+                    : undefined,
+            };
+    }
+}
 
 export default function ShowLearningPath({
     path,
@@ -106,7 +135,7 @@ export default function ShowLearningPath({
     function destroy() {
         if (
             window.confirm(
-                `¿Eliminar la ruta «${path.name}»? Sus recursos y problemas no se borran.`,
+                `¿Eliminar la ruta «${path.name}»? Sus recursos, problemas y conceptos no se borran.`,
             )
         ) {
             router.delete(LearningPathController.destroy.url(path.id));
@@ -156,8 +185,8 @@ export default function ShowLearningPath({
 
                     {order.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
-                            La ruta está vacía. Añade recursos y problemas
-                            abajo.
+                            La ruta está vacía. Añade recursos, problemas y
+                            conceptos abajo.
                         </p>
                     ) : (
                         <DndContext
@@ -214,15 +243,7 @@ function SortableRow({
         isDragging,
     } = useSortable({ id: item.id });
 
-    const href =
-        item.type === 'problem'
-            ? showProblem(item.item_id)
-            : showResource(item.item_id);
-
-    const subtype =
-        item.type === 'problem'
-            ? difficultyLabels[item.subtype as Difficulty]
-            : typeLabels[item.subtype as ResourceType];
+    const { href, typeLabel, detail } = describeItem(item);
 
     return (
         <li
@@ -248,41 +269,42 @@ function SortableRow({
             >
                 {item.title}
             </Link>
-            <Badge variant="outline">
-                {item.type === 'problem' ? 'Problema' : 'Recurso'}
-            </Badge>
-            {subtype && <Badge variant="secondary">{subtype}</Badge>}
+            <Badge variant="outline">{typeLabel}</Badge>
+            {detail && <Badge variant="secondary">{detail}</Badge>}
             {item.completed && (
                 <Badge>
                     <Check className="size-3" /> Hecho
                 </Badge>
             )}
-            <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Subir ${item.title}`}
-                disabled={index === 0}
-                onClick={() => onMove(index - 1)}
-            >
-                <ArrowUp />
-            </Button>
-            <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Bajar ${item.title}`}
-                disabled={isLast}
-                onClick={() => onMove(index + 1)}
-            >
-                <ArrowDown />
-            </Button>
-            <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Quitar ${item.title} de la ruta`}
-                onClick={onRemove}
-            >
-                <X />
-            </Button>
+            {/* Juntos: si no caben tras las etiquetas, bajan los tres a la línea siguiente. */}
+            <div className="ml-auto flex gap-2">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Subir ${item.title}`}
+                    disabled={index === 0}
+                    onClick={() => onMove(index - 1)}
+                >
+                    <ArrowUp />
+                </Button>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Bajar ${item.title}`}
+                    disabled={isLast}
+                    onClick={() => onMove(index + 1)}
+                >
+                    <ArrowDown />
+                </Button>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Quitar ${item.title} de la ruta`}
+                    onClick={onRemove}
+                >
+                    <X />
+                </Button>
+            </div>
         </li>
     );
 }
@@ -303,16 +325,25 @@ function AddItems({
             return [];
         }
 
+        // Los conceptos van primero: son pocos y los recursos llenarían el límite de resultados.
         return [
+            ...candidates.concepts.map((c) => ({
+                type: 'concept' as const,
+                id: c.id,
+                title: c.name,
+                label: kindLabels[c.kind],
+            })),
             ...candidates.resources.map((r) => ({
                 type: 'resource' as const,
                 id: r.id,
                 title: r.title,
+                label: 'Recurso',
             })),
             ...candidates.problems.map((p) => ({
                 type: 'problem' as const,
                 id: p.id,
                 title: p.title,
+                label: 'Problema',
             })),
         ]
             .filter((c) => c.title.toLowerCase().includes(q))
@@ -328,8 +359,8 @@ function AddItems({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Busca un recurso o problema por título…"
-                aria-label="Buscar recurso o problema"
+                placeholder="Busca un recurso, problema o concepto…"
+                aria-label="Buscar recurso, problema o concepto"
             />
 
             {query.trim() !== '' && matches.length === 0 && (
@@ -362,9 +393,7 @@ function AddItems({
                                         {match.title}
                                     </span>
                                     <Badge variant="outline">
-                                        {match.type === 'problem'
-                                            ? 'Problema'
-                                            : 'Recurso'}
+                                        {match.label}
                                     </Badge>
                                     <Button size="sm" disabled={processing}>
                                         Añadir

@@ -1,3 +1,4 @@
+import type { ConceptKind, ConceptLevel } from './concept';
 import type { Difficulty } from './problem';
 import type { ResourceType } from './resource';
 
@@ -12,16 +13,26 @@ export type LearningPath = {
 };
 
 export type PathItem = {
-    /** ID del elemento dentro de la ruta (no del recurso o problema). */
+    /** ID del elemento dentro de la ruta (no del recurso, problema o concepto). */
     id: number;
-    type: 'resource' | 'problem';
+    type: 'resource' | 'problem' | 'concept';
     item_id: number;
     title: string;
     subtype: string | null;
     completed: boolean;
+    /** Solo en conceptos. */
+    level?: ConceptLevel | null;
+    target_level?: ConceptLevel;
 };
 
 export type PathCandidates = {
     resources: { id: number; title: string; type: ResourceType }[];
     problems: { id: number; title: string; difficulty: Difficulty | null }[];
+    concepts: {
+        id: number;
+        name: string;
+        kind: ConceptKind;
+        level: ConceptLevel | null;
+        target_level: ConceptLevel;
+    }[];
 };

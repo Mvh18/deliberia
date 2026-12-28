@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
- * Secuencia ordenada de recursos y problemas.
+ * Secuencia ordenada de recursos, problemas y conceptos.
  *
  * @property int $id
  * @property int $user_id
@@ -30,11 +30,12 @@ class LearningPath extends Model
     use HasFactory;
 
     /**
-     * Un elemento está completado si es un recurso `completed` o un problema con
-     * algún intento `solved`. Se calcula siempre en consulta: no hay contador guardado.
+     * Un elemento está completado si es un recurso `completed`, un problema con algún intento
+     * `solved` o un concepto cuyo nivel alcanza su objetivo (`Concept::isCompleted`). Se calcula siempre en consulta: no hay contador guardado.
      */
     private const COMPLETED_ITEM = "(learning_path_items.item_type = 'resource' and exists (select 1 from resources where resources.id = learning_path_items.item_id and resources.status = 'completed'))
-        or (learning_path_items.item_type = 'problem' and exists (select 1 from attempts where attempts.problem_id = learning_path_items.item_id and attempts.result = 'solved'))";
+        or (learning_path_items.item_type = 'problem' and exists (select 1 from attempts where attempts.problem_id = learning_path_items.item_id and attempts.result = 'solved'))
+        or (learning_path_items.item_type = 'concept' and exists (select 1 from concepts where concepts.id = learning_path_items.item_id and concepts.level is not null and concepts.level >= concepts.target_level))";
 
     /**
      * Añade `items_count` y `completed_items_count`.
