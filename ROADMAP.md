@@ -32,7 +32,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
 | 1 — MVP: biblioteca y práctica externa | en uso real | `██████████` 100 % | 55 / 55 | 7 / 7 | `phase-1-library-and-practice` (archivado) | [#18](https://github.com/Mvh18/deliberia/issues/18) | desde 2026-12-27 (hasta 2027-01-10) |
-| 1 (ampliación) — Conceptos como temas de estudio | en curso | `█████░░░░░` 50 % | 16 / 32 | — | `concept-depth-in-paths` | [#57](https://github.com/Mvh18/deliberia/issues/57) | — |
+| 1 (ampliación) — Conceptos como temas de estudio | en curso | `█████████░` 94 % | 30 / 32 | — | `concept-depth-in-paths` | [#57](https://github.com/Mvh18/deliberia/issues/57) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
