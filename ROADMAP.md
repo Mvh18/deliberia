@@ -24,7 +24,7 @@ Este documento describe **qué** se va a construir y **por qué**. No define **c
 Fuente de verdad del avance. Actualizar al empezar y al cerrar cada fase, y al marcar criterios de aceptación.
 Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa con contenido real durante dos semanas) → `terminada`.
 
-*Última actualización: 2026-12-27.*
+*Última actualización: 2026-12-28.*
 
 ### Progreso por fase
 
@@ -32,7 +32,7 @@ Estados: `pendiente` → `en diseño` → `en curso` → `en uso real` (se usa c
 |---|---|---|---|---|---|---|---|
 | 0 — Fundaciones | terminada | `██████████` 100 % | 54 / 54 | 4 / 4 | `phase-0-foundations` (archivado) | [#5](https://github.com/Mvh18/deliberia/issues/5) | omitido (excepción) |
 | 1 — MVP: biblioteca y práctica externa | en uso real | `██████████` 100 % | 55 / 55 | 7 / 7 | `phase-1-library-and-practice` (archivado) | [#18](https://github.com/Mvh18/deliberia/issues/18) | desde 2026-12-27 (hasta 2027-01-10) |
-| 1 (ampliación) — Conceptos como temas de estudio | en curso | `█████████░` 94 % | 30 / 32 | — | `concept-depth-in-paths` | [#57](https://github.com/Mvh18/deliberia/issues/57) | — |
+| 1 (ampliación) — Conceptos como temas de estudio | en curso | `██████████` 100 % | 32 / 32 | — | `concept-depth-in-paths` | [#57](https://github.com/Mvh18/deliberia/issues/57) | — |
 | 2 — Seguimiento real del video | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 6 | — | — | — |
 | 3 — Retención | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 4 | — | — | — |
 | 4 — Práctica interactiva | pendiente | `░░░░░░░░░░` 0 % | — | 0 / 5 | — | — | — |
@@ -106,7 +106,7 @@ El change `phase-1-library-and-practice` (local, ver ADR-0004; alcance y tareas 
 
 1. **Levantar el entorno** desde `main` actualizado (`git pull`): `docker compose up -d --build --wait` (el `worker` debe estar en marcha para los metadatos). Tu usuario ya existe en la base de desarrollo; si la vaciaras, créalo con `make user`. Abre http://localhost:8100.
 2. **Opcional:** poner `YOUTUBE_API_KEY` en `.env` (YouTube Data API v3, gratuita) y reiniciar el worker (`docker compose restart worker`); sin ella los videos se registran sin duración.
-3. **Ampliación "conceptos como temas de estudio"** (en curso, issue [#57](https://github.com/Mvh18/deliberia/issues/57), rama `feat/57-concept-depth-in-paths`): continuar con `/opsx:apply concept-depth-in-paths`, un grupo de tareas cada vez. Las decisiones están en [ADR-0005](docs/adr/0005-concepts-as-study-topics.md).
+3. **Ampliación "conceptos como temas de estudio"** (issue [#57](https://github.com/Mvh18/deliberia/issues/57), rama `feat/57-concept-depth-in-paths`): las 32 tareas están hechas y la comprobación manual en la app salió bien (2026-12-28). Falta integrar el PR en `main` y archivar el change con `/opsx:archive concept-depth-in-paths`. Las decisiones están en [ADR-0005](docs/adr/0005-concepts-as-study-topics.md).
 4. **Uso real:** usar la Fase 1 (con la ampliación, si ya está integrada) con contenido real durante dos semanas antes de empezar la Fase 2 (regla de "Cómo usar este documento").
 5. **Pendiente menor en GitHub:** Settings → Advanced Security → activar *Private vulnerability reporting* (lo usa `SECURITY.md`). No bloquea nada.
 
