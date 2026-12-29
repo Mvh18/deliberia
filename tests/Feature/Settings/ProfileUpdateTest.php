@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Settings;
 
+use App\Models\Concept;
 use App\Models\Note;
 use App\Models\Problem;
 use App\Models\Resource;
@@ -133,6 +134,7 @@ class ProfileUpdateTest extends TestCase
         foreach ([$user, $other] as $owner) {
             Resource::factory()->for($owner)->create()->notes()->create(['body' => 'Nota']);
             Problem::factory()->for($owner)->create()->notes()->create(['body' => 'Nota']);
+            Concept::factory()->for($owner)->create()->notes()->create(['body' => 'Nota']);
         }
 
         $this->actingAs($user)
@@ -140,9 +142,10 @@ class ProfileUpdateTest extends TestCase
             ->assertSessionHasNoErrors();
 
         $this->assertNull($user->fresh());
-        $this->assertSame(2, Note::count());
+        $this->assertSame(3, Note::count());
         $this->assertSame(1, $other->resources()->firstOrFail()->notes()->count());
         $this->assertSame(1, $other->problems()->firstOrFail()->notes()->count());
+        $this->assertSame(1, $other->concepts()->firstOrFail()->notes()->count());
     }
 
     public function test_correct_password_must_be_provided_to_delete_account()

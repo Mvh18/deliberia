@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Concepts;
 
+use App\Concerns\ValidatesConceptLevels;
 use App\Enums\ConceptKind;
 use App\Models\Concept;
 use App\Models\User;
@@ -12,6 +13,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateConceptRequest extends FormRequest
 {
+    use ValidatesConceptLevels;
+
     /**
      * Se autoriza antes de validar: un usuario ajeno recibe 403, no errores de validación.
      */
@@ -37,6 +40,15 @@ class UpdateConceptRequest extends FormRequest
             'kind' => ['required', Rule::enum(ConceptKind::class)],
             'name' => ['required', 'string', 'max:120', new UniqueConceptName($user, $concept->id)],
             'description' => ['nullable', 'string', 'max:2000'],
+            ...$this->levelRules(),
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return $this->levelMessages();
     }
 }

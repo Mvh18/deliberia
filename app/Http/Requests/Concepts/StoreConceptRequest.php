@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Concepts;
 
+use App\Concerns\ValidatesConceptLevels;
 use App\Enums\ConceptKind;
 use App\Models\User;
 use App\Rules\UniqueConceptName;
@@ -11,6 +12,8 @@ use Illuminate\Validation\Rule;
 
 class StoreConceptRequest extends FormRequest
 {
+    use ValidatesConceptLevels;
+
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -23,6 +26,15 @@ class StoreConceptRequest extends FormRequest
             'kind' => ['required', Rule::enum(ConceptKind::class)],
             'name' => ['required', 'string', 'max:120', new UniqueConceptName($user)],
             'description' => ['nullable', 'string', 'max:2000'],
+            ...$this->levelRules(),
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return $this->levelMessages();
     }
 }

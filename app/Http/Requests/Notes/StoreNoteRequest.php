@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Notes;
 
 use App\Enums\ResourceType;
+use App\Models\Concept;
 use App\Models\Problem;
 use App\Models\Resource;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -12,13 +13,13 @@ use Illuminate\Foundation\Http\FormRequest;
 class StoreNoteRequest extends FormRequest
 {
     /**
-     * Recurso o problema sobre el que se escribe la nota.
+     * Recurso, problema o concepto sobre el que se escribe la nota.
      */
-    protected function notable(): Resource|Problem|null
+    protected function notable(): Resource|Problem|Concept|null
     {
-        $notable = $this->route('resource') ?? $this->route('problem');
+        $notable = $this->route('resource') ?? $this->route('problem') ?? $this->route('concept');
 
-        return $notable instanceof Resource || $notable instanceof Problem ? $notable : null;
+        return $notable instanceof Resource || $notable instanceof Problem || $notable instanceof Concept ? $notable : null;
     }
 
     /**

@@ -22,11 +22,23 @@ class AddPathItemRequest extends FormRequest
      */
     public function rules(): array
     {
-        $table = $this->input('item_type') === 'problem' ? 'problems' : 'resources';
+        $itemId = ['required', 'integer'];
+
+        // Con un tipo desconocido no hay tabla que consultar: el error lo da la regla de item_type.
+        $table = match ($this->input('item_type')) {
+            'resource' => 'resources',
+            'problem' => 'problems',
+            'concept' => 'concepts',
+            default => null,
+        };
+
+        if ($table !== null) {
+            $itemId[] = Rule::exists($table, 'id')->where('user_id', $this->user()?->id);
+        }
 
         return [
-            'item_type' => ['required', Rule::in(['resource', 'problem'])],
-            'item_id' => ['required', 'integer', Rule::exists($table, 'id')->where('user_id', $this->user()?->id)],
+            'item_type' => ['required', Rule::in(['resource', 'problem', 'concept'])],
+            'item_id' => $itemId,
         ];
     }
 

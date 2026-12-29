@@ -12,6 +12,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -56,12 +57,14 @@ class CrossUserAuthorizationTest extends TestCase
             'prerequisite' => $prerequisite,
             'path' => $path,
             'pathItem' => $pathItem,
+            'conceptPathItem' => app(AddPathItem::class)->handle($path, $concept),
             'note' => $resource->notes()->create(['body' => 'Privada', 'timestamp_seconds' => 5]),
+            'conceptNote' => $concept->notes()->create(['body' => 'Privada']),
         ];
     }
 
     /**
-     * Cada ruta con parámetros de la fase: nombre => [método, parámetros de ruta, cuerpo válido].
+     * Cada ruta con parámetros de la fase (con «#variante» si se repite con otro elemento): nombre => [método, parámetros de ruta, cuerpo válido].
      *
      * @return array<string, array{0: string, 1: list<string>, 2: array<string, mixed>}>
      */
@@ -88,6 +91,7 @@ class CrossUserAuthorizationTest extends TestCase
             'concepts.edit' => ['get', ['concept'], []],
             'concepts.update' => ['put', ['concept'], ['kind' => 'concept', 'name' => 'Hackeado']],
             'concepts.destroy' => ['delete', ['concept'], []],
+            'concepts.notes.store' => ['post', ['concept'], $note],
             'concepts.prerequisites.store' => ['post', ['concept'], ['prerequisite_id' => '{prerequisite}']],
             'concepts.prerequisites.destroy' => ['delete', ['concept', 'prerequisite'], []],
             'learning-paths.show' => ['get', ['path'], []],
@@ -95,10 +99,13 @@ class CrossUserAuthorizationTest extends TestCase
             'learning-paths.update' => ['put', ['path'], ['name' => 'Hackeada']],
             'learning-paths.destroy' => ['delete', ['path'], []],
             'learning-paths.items.store' => ['post', ['path'], ['item_type' => 'resource', 'item_id' => '{resource}']],
-            'learning-paths.items.reorder' => ['put', ['path'], ['ids' => ['{pathItem}']]],
+            'learning-paths.items.reorder' => ['put', ['path'], ['ids' => ['{conceptPathItem}', '{pathItem}']]],
             'learning-paths.items.destroy' => ['delete', ['path', 'pathItem'], []],
+            'learning-paths.items.destroy#concept' => ['delete', ['path', 'conceptPathItem'], []],
             'notes.update' => ['put', ['note'], $note],
             'notes.destroy' => ['delete', ['note'], []],
+            'notes.update#concept' => ['put', ['conceptNote'], $note],
+            'notes.destroy#concept' => ['delete', ['conceptNote'], []],
         ];
     }
 
@@ -143,7 +150,7 @@ class CrossUserAuthorizationTest extends TestCase
         $before = $this->snapshot();
 
         foreach ($this->cases() as $name => [$method, $params, $body]) {
-            $url = route($name, array_map(fn (string $key) => $this->fixtures[$key], $params));
+            $url = route(Str::before($name, '#'), array_map(fn (string $key) => $this->fixtures[$key], $params));
 
             $response = $this->actingAs($this->intruder)->{$method}($url, (array) $this->resolve($body));
 
@@ -161,7 +168,7 @@ class CrossUserAuthorizationTest extends TestCase
                 continue;
             }
 
-            $url = route($name, array_map(fn (string $key) => $this->fixtures[$key], $params));
+            $url = route(Str::before($name, '#'), array_map(fn (string $key) => $this->fixtures[$key], $params));
 
             $this->actingAs($this->owner)->get($url)->assertOk();
         }
@@ -189,7 +196,7 @@ class CrossUserAuthorizationTest extends TestCase
 
         $ownPath = LearningPath::factory()->for($this->intruder)->create();
         $this->actingAs($this->intruder)->get(route('learning-paths.show', $ownPath))->assertInertia(fn (Assert $page) => $page
-            ->has('candidates.resources', 0)->has('candidates.problems', 0));
+            ->has('candidates.resources', 0)->has('candidates.problems', 0)->has('candidates.concepts', 0));
     }
 
     public function test_the_intruder_cannot_link_the_owners_items_into_their_own_data(): void
@@ -200,6 +207,7 @@ class CrossUserAuthorizationTest extends TestCase
         // A una ruta propia
         $this->actingAs($this->intruder)->post(route('learning-paths.items.store', $ownPath), ['item_type' => 'resource', 'item_id' => $this->fixtures['resource']->id])->assertSessionHasErrors('item_id');
         $this->actingAs($this->intruder)->post(route('learning-paths.items.store', $ownPath), ['item_type' => 'problem', 'item_id' => $this->fixtures['problem']->id])->assertSessionHasErrors('item_id');
+        $this->actingAs($this->intruder)->post(route('learning-paths.items.store', $ownPath), ['item_type' => 'concept', 'item_id' => $this->fixtures['concept']->id])->assertSessionHasErrors('item_id');
         // Como prerrequisito propio
         $this->actingAs($this->intruder)->post(route('concepts.prerequisites.store', $ownConcept), ['prerequisite_id' => $this->fixtures['concept']->id])->assertSessionHasErrors('prerequisite_id');
         // Como concepto de un recurso o problema propio
@@ -227,7 +235,7 @@ class CrossUserAuthorizationTest extends TestCase
             ->values()
             ->all();
 
-        $covered = array_keys($this->cases());
+        $covered = collect($this->cases())->keys()->map(fn (string $name) => Str::before($name, '#'))->unique()->values()->all();
 
         $this->assertEqualsCanonicalizing($parameterised, $covered, 'Hay rutas con parámetros sin cubrir (o casos sobrantes) en CrossUserAuthorizationTest.');
 
@@ -246,7 +254,7 @@ class CrossUserAuthorizationTest extends TestCase
     public function test_guests_are_redirected_to_login_on_every_phase_route(): void
     {
         foreach ($this->cases() as $name => [$method, $params]) {
-            $url = route($name, array_map(fn (string $key) => $this->fixtures[$key], $params));
+            $url = route(Str::before($name, '#'), array_map(fn (string $key) => $this->fixtures[$key], $params));
 
             $this->{$method}($url)->assertRedirect(route('login'));
         }

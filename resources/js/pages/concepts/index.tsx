@@ -9,7 +9,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { kindLabels } from '@/lib/concepts';
+import { kindLabels, levelLabel } from '@/lib/concepts';
 import { create, index, show } from '@/routes/concepts';
 import type { Concept } from '@/types';
 
@@ -84,6 +84,8 @@ export default function ConceptsIndex({
                                         </Badge>
                                     </span>
                                     <span className="text-sm text-muted-foreground">
+                                        {levelLabel(concept.level)} →{' '}
+                                        {levelLabel(concept.target_level)} ·{' '}
                                         {concept.prerequisites_count}{' '}
                                         prerrequisitos ·{' '}
                                         {concept.resources_count} recursos

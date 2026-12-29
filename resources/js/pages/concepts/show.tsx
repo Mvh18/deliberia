@@ -2,7 +2,9 @@ import { Form, Head, Link, router } from '@inertiajs/react';
 import { Pencil, Trash2, X } from 'lucide-react';
 import ConceptController from '@/actions/App/Http/Controllers/ConceptController';
 import ConceptPrerequisiteController from '@/actions/App/Http/Controllers/ConceptPrerequisiteController';
+import NoteController from '@/actions/App/Http/Controllers/NoteController';
 import InputError from '@/components/input-error';
+import { NotesPanel } from '@/components/notes-panel';
 import { ResourceBadges } from '@/components/resource-badges';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,12 +15,12 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { kindLabels } from '@/lib/concepts';
+import { kindLabels, levelLabel } from '@/lib/concepts';
 import { edit, index, show } from '@/routes/concepts';
 import { ProblemBadges } from '@/components/problem-badges';
 import { show as showProblem } from '@/routes/problems';
 import { show as showResource } from '@/routes/resources';
-import type { Concept, ConceptOption, Problem, Resource } from '@/types';
+import type { Concept, ConceptOption, Note, Problem, Resource } from '@/types';
 
 type ConceptDetail = Concept & {
     prerequisites: ConceptOption[];
@@ -30,9 +32,11 @@ type ConceptDetail = Concept & {
 export default function ShowConcept({
     concept,
     available,
+    notes,
 }: {
     concept: ConceptDetail;
     available: ConceptOption[];
+    notes: Note[];
 }) {
     function destroy() {
         if (window.confirm(`¿Eliminar «${concept.name}»?`)) {
@@ -64,6 +68,16 @@ export default function ShowConcept({
                             {kindLabels[concept.kind]}
                         </Badge>
                     </div>
+                    <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                        <div className="flex gap-2">
+                            <dt className="text-muted-foreground">Nivel</dt>
+                            <dd>{levelLabel(concept.level)}</dd>
+                        </div>
+                        <div className="flex gap-2">
+                            <dt className="text-muted-foreground">Objetivo</dt>
+                            <dd>{levelLabel(concept.target_level)}</dd>
+                        </div>
+                    </dl>
                     {concept.description && (
                         <p className="text-sm whitespace-pre-line text-muted-foreground">
                             {concept.description}
@@ -237,6 +251,12 @@ export default function ShowConcept({
                         </ul>
                     )}
                 </section>
+
+                <NotesPanel
+                    notes={notes}
+                    storeForm={NoteController.storeForConcept.form(concept.id)}
+                    withTimestamps={false}
+                />
             </div>
         </>
     );

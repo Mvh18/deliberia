@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Paths\StorePathRequest;
 use App\Http\Requests\Paths\UpdatePathRequest;
 use App\Models\Attempt;
+use App\Models\Concept;
 use App\Models\LearningPath;
 use App\Models\LearningPathItem;
 use App\Models\Problem;
@@ -66,6 +67,7 @@ class LearningPathController extends Controller
 
         $resourceIds = $items->where('item_type', 'resource')->pluck('item_id')->all();
         $problemIds = $items->where('item_type', 'problem')->pluck('item_id')->all();
+        $conceptIds = $items->where('item_type', 'concept')->pluck('item_id')->all();
 
         $solved = Attempt::query()->whereIn('problem_id', $problemIds)->where('result', 'solved')->pluck('problem_id')->unique()->all();
 
@@ -98,12 +100,23 @@ class LearningPathController extends Controller
                         'subtype' => $item->difficulty?->value,
                         'completed' => in_array($item->id, $solved, true),
                     ],
+                    $item instanceof Concept => [
+                        'id' => $pathItem->id,
+                        'type' => 'concept',
+                        'item_id' => $item->id,
+                        'title' => $item->name,
+                        'subtype' => $item->kind->value,
+                        'completed' => $item->isCompleted(),
+                        'level' => $item->level?->value,
+                        'target_level' => $item->target_level->value,
+                    ],
                     default => null,
                 };
             })->filter()->values(),
             'candidates' => [
                 'resources' => $user->resources()->whereNotIn('id', $resourceIds)->orderBy('title')->get(['id', 'title', 'type']),
                 'problems' => $user->problems()->whereNotIn('id', $problemIds)->orderBy('title')->get(['id', 'title', 'difficulty']),
+                'concepts' => $user->concepts()->whereNotIn('id', $conceptIds)->orderBy('name')->get(['id', 'name', 'kind', 'level', 'target_level']),
             ],
         ]);
     }
@@ -128,7 +141,7 @@ class LearningPathController extends Controller
     {
         Gate::authorize('delete', $learningPath);
 
-        // Los items caen por la clave foránea; los recursos y problemas no se tocan.
+        // Los items caen por la clave foránea; los recursos, problemas y conceptos no se tocan.
         $learningPath->delete();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Ruta eliminada.')]);

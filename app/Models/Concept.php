@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use App\Enums\ConceptKind;
+use App\Enums\ConceptLevel;
 use Database\Factories\ConceptFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 
@@ -20,10 +22,12 @@ use Illuminate\Support\Carbon;
  * @property ConceptKind $kind
  * @property string $name
  * @property string|null $description
+ * @property ConceptLevel|null $level Nivel actual; nulo si no se ha empezado.
+ * @property ConceptLevel $target_level
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['kind', 'name', 'description'])]
+#[Fillable(['kind', 'name', 'description', 'level', 'target_level'])]
 class Concept extends Model
 {
     /** @use HasFactory<ConceptFactory> */
@@ -36,7 +40,17 @@ class Concept extends Model
     {
         return [
             'kind' => ConceptKind::class,
+            'level' => ConceptLevel::class,
+            'target_level' => ConceptLevel::class,
         ];
+    }
+
+    /**
+     * Completado cuando el nivel alcanza el objetivo. Misma regla que en el avance de las rutas.
+     */
+    public function isCompleted(): bool
+    {
+        return $this->level !== null && $this->level->value >= $this->target_level->value;
     }
 
     /**
@@ -81,5 +95,23 @@ class Concept extends Model
     public function problems(): MorphToMany
     {
         return $this->morphedByMany(Problem::class, 'conceptable');
+    }
+
+    /**
+     * Apariciones en rutas de aprendizaje.
+     *
+     * @return MorphMany<LearningPathItem, $this>
+     */
+    public function pathItems(): MorphMany
+    {
+        return $this->morphMany(LearningPathItem::class, 'item');
+    }
+
+    /**
+     * @return MorphMany<Note, $this>
+     */
+    public function notes(): MorphMany
+    {
+        return $this->morphMany(Note::class, 'notable');
     }
 }

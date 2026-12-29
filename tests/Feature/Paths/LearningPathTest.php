@@ -221,7 +221,7 @@ class LearningPathTest extends TestCase
             ->assertSessionHasErrors('item_id');
         $this->actingAs($this->user)->post(route('learning-paths.items.store', $path), ['item_type' => 'resource', 'item_id' => $foreignResource->id])
             ->assertSessionHasErrors('item_id');
-        $this->actingAs($this->user)->post(route('learning-paths.items.store', $path), ['item_type' => 'concept', 'item_id' => 1])
+        $this->actingAs($this->user)->post(route('learning-paths.items.store', $path), ['item_type' => 'playlist', 'item_id' => 1])
             ->assertSessionHasErrors('item_type');
 
         $this->assertSame(0, $path->items()->count());

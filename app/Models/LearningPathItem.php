@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * Elemento (recurso o problema) de una ruta, en una posición.
+ * Elemento (recurso, problema o concepto) de una ruta, en una posición.
  *
  * @property int $id
  * @property int $learning_path_id
