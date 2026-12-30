@@ -3,40 +3,41 @@
 > *Deliberate practice for software engineers.*
 
 Deliberia is a self-hosted learning and interview-preparation workspace. It connects what you
-study (videos, articles, courses) with what you practice (algorithms, SQL, code review, system
-design) and measures **real concept mastery** instead of hours watched.
+study (videos, articles, courses) with the problems you practice on LeetCode, and tracks progress
+by **concept mastery**, which you assess yourself, instead of hours watched.
+
+> **Language:** the interface, the architecture decisions and the workflow guide are in Spanish.
 
 Passive consumption creates an illusion of learning. Deliberia closes the loop:
 
 1. **Consume** — organize videos, articles and courses into learning paths.
 2. **Process** — take notes, including notes pinned to a video timestamp.
-3. **Practice** — log attempts on external problems (LeetCode first) with a solution journal.
-4. **Review** — track progress per concept and pattern, not per resource.
+3. **Practice** — log attempts on LeetCode problems with a solution journal.
+4. **Assess** — rate your level in each concept and compare it with your target.
 
 ## Features
 
-- **Learning library** — register YouTube videos, articles and courses by URL. Metadata (title,
-  duration, thumbnail) is fetched in the background, with manual editing as a fallback.
+- **Learning library** — register YouTube videos, articles and courses by URL. Video metadata
+  (title, duration, thumbnail) is fetched in the background and can be edited; articles and
+  courses are filled in by hand.
 - **Concepts and patterns** — model topics such as "two pointers" or "composite indexes", define
   prerequisites between them (cycle-free) and link resources and problems to them.
-- **Learning paths** — ordered paths mixing resources and problems, with drag-and-drop
+- **Mastery levels** — rate each concept on a four-step scale (know, understand, apply, defend)
+  and set a target level. A concept is complete when you reach its target.
+- **Learning paths** — ordered paths mixing resources, problems and concepts, with drag-and-drop
   reordering and a completion percentage.
-- **Problem tracking** — register external problems by URL with duplicate detection across URL
+- **Problem tracking** — register LeetCode problems by URL with duplicate detection across URL
   variants, difficulty and metadata, and paid-subscription flags.
 - **Attempts and solution journal** — record result, time spent, self-assessment, hints used,
   language, approach, complexity, recognized pattern and mistakes for every attempt.
-- **Timestamped notes** — pin a note to a video moment and jump straight back to it in the
-  embedded player.
+- **Notes** — write notes on resources, problems and concepts. On videos, pin a note to a moment
+  and jump straight back to it in the embedded player.
 - **Dashboard** — resources in progress, problems solved by difficulty and recent attempts.
-- **Bulk import** — load a curated list (for example a public interview-prep roadmap) from a
-  JSON file.
-
-The product vision, phases and acceptance criteria live in [ROADMAP.md](ROADMAP.md), which is
-also the best place to see what is built and what is planned.
+- **Bulk import** — load a curated list of videos and problems from a JSON file.
 
 ## Design principles
 
-- **Concepts over content.** Progress is measured by concepts and patterns mastered.
+- **Concepts over content.** Progress is about concepts and patterns, not videos watched.
 - **Complement, don't replicate.** External platforms are linked and tracked, never copied.
   YouTube is used only through the official embedded player and API; nothing is downloaded.
 - **Private by design.** Single-tenant, public registration disabled, every record scoped to its
@@ -54,6 +55,9 @@ Larastan (level 8), PHPUnit against a real PostgreSQL instance, and type-checked
 builds.
 
 ## Getting started
+
+The Docker setup is a **development environment** meant to run on your own machine. There is no
+production image, so do not expose it to the internet.
 
 ### Requirements
 
@@ -114,6 +118,8 @@ a YouTube (video) or LeetCode (problem) `url`. The command:
 - **rejects invalid URLs** (unsupported domain, not a video or problem) and continues with the
   rest, ending with a summary of created, reused and rejected items.
 
+The repository only includes a short example: you prepare the full list yourself.
+
 ### Ports
 
 All ports are published on `127.0.0.1` only and can be changed in `.env`.
@@ -130,8 +136,8 @@ All ports are published on `127.0.0.1` only and can be changed in `.env`.
 | Command | What it does |
 |---|---|
 | `make up` / `make down` | Start / stop the environment (data is preserved) |
-| `make test` | Pint, Larastan and tests (same as CI) |
-| `make lint` | Also runs `vp check` and `tsc` for the frontend |
+| `make test` | Pint, Larastan and the PHP tests |
+| `make lint` | Pint and Larastan, plus `vp check` and `tsc` for the frontend |
 | `make fix` | Auto-fix formatting |
 | `make shell` | Open a shell in the app container |
 | `make logs` | Follow logs from all services |
@@ -143,9 +149,9 @@ All ports are published on `127.0.0.1` only and can be changed in `.env`.
 
 ## Security
 
-Deliberia is designed to be safe to run and to develop in the open:
+Deliberia is designed to run locally and to be developed in the open:
 
-- Registration is disabled and every route requires an authenticated session.
+- Registration is disabled and every page with user data requires an authenticated session.
 - Ports bind to localhost only; secrets live in `.env`, which is git-ignored.
 - Gitleaks runs as a pre-commit hook and in CI over the full history; GitHub secret scanning
   and push protection are enabled.
@@ -163,7 +169,6 @@ pre-commit install --hook-type pre-commit --hook-type commit-msg   # or: make ho
 
 - Workflow, resuming work and the publishing checklist: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 - Architecture decisions: [docs/adr/](docs/adr/)
-- Roadmap and acceptance criteria: [ROADMAP.md](ROADMAP.md)
 
 ## License
 
