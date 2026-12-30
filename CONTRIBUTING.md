@@ -1,6 +1,6 @@
 # Contributing to Deliberia
 
-Deliberia is a personal learning tool released as open source. Contributions are welcome,
+Deliberia is an open-source learning workspace for software engineers. Contributions are welcome,
 but the product scope is deliberate: see [ROADMAP.md](ROADMAP.md) for what is (and is not)
 in scope before proposing a feature.
 

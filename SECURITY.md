@@ -14,7 +14,7 @@ time, so there is no guaranteed response time.
 
 ## Scope
 
-Deliberia is a personal, self-hosted learning tool. Reports about the application code,
+Deliberia is a self-hosted learning tool. Reports about the application code,
 its Docker setup and its CI pipeline are welcome.
 
 ## If you find a leaked secret
