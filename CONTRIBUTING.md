@@ -1,8 +1,8 @@
 # Contributing to Deliberia
 
 Deliberia is an open-source learning workspace for software engineers. Contributions are welcome,
-but the product scope is deliberate: see [ROADMAP.md](ROADMAP.md) for what is (and is not)
-in scope before proposing a feature.
+but the product scope is deliberate: read the principles in the [README](README.md) and open an
+issue to discuss a feature before working on it.
 
 ## Set up
 

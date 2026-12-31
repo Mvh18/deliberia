@@ -1,6 +1,6 @@
 # ADR-0004: Mantener OpenSpec como herramienta local, fuera del repositorio
 
-- **Estado:** aceptado
+- **Estado:** aceptado; modificado parcialmente por [ADR-0006](0006-roadmap-local-only.md) (el ROADMAP deja de versionarse)
 - **Fecha:** 2026-12-23
 - **Fase / change de OpenSpec:** ninguno (decisión de proceso; modifica parcialmente ADR-0002)
 
