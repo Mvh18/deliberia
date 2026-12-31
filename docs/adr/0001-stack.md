@@ -7,7 +7,7 @@
 ## Contexto
 
 Deliberia es una herramienta personal (un solo usuario) para estudiar y practicar para
-entrevistas técnicas. Las fases posteriores del [ROADMAP](../../ROADMAP.md) exigen:
+entrevistas técnicas. Las fases posteriores del ROADMAP exigen:
 
 - trabajo pesado en el cliente: API del reproductor de YouTube (F2), editor de código,
   Pyodide y SQL en el navegador con web workers (F4) y un lienzo de diagramas (F5);

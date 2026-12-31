@@ -9,7 +9,7 @@ labels: 'epic'
 
 <!--
 What this phase delivers and why, in one or two sentences. Copy the "Objetivo"
-of the phase from ROADMAP.md.
+of the phase from the ROADMAP (local, not versioned: ADR-0006).
 -->
 
 ## References
@@ -41,7 +41,7 @@ sync with it.
 ## Acceptance criteria
 
 <!--
-Copied from the phase in ROADMAP.md. The epic is not done until all of them
+Copied from the phase in the ROADMAP. The epic is not done until all of them
 pass with real data.
 -->
 
@@ -52,4 +52,4 @@ pass with real data.
 - [ ] All sub-issues closed and the change's tasks.md fully checked
 - [ ] Acceptance criteria met and used with real content for at least two weeks (ROADMAP rule)
 - [ ] Decisions documented in ADRs
-- [ ] The change is archived (`/opsx:archive`) and the status table in ROADMAP.md is updated
+- [ ] The change is archived (`/opsx:archive`) and the status table in the local ROADMAP is updated
